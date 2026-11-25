@@ -244,8 +244,8 @@
     "type": "glace",
     "damage": 90,
     "category": "speciale",
-    "effect": null,
-    "probas_effect": null
+    "effect": "freeze",
+    "probas_effect": 0.5
   },
   {
     "name": "Charme",
@@ -668,8 +668,8 @@
     "type": "feu",
     "damage": 75,
     "category": "speciale",
-    "effect": null,
-    "probas_effect": null
+    "effect": "brule",
+    "probas_effect": 0.5
   },
   {
     "name": "Tornade",
@@ -876,8 +876,8 @@
     "type": "glace",
     "damage": 75,
     "category": "speciale",
-    "effect": null,
-    "probas_effect": null
+    "effect": "freeze",
+    "probas_effect": 0.5
   },
   {
     "name": "Cru-Ailes",
@@ -1208,7 +1208,7 @@
     "probas_effect": 0.5
   },
   {
-    "name": "Point Boost",
+    "name": "Poing Boost",
     "type": "combat",
     "damage": 40,
     "category": "physique",
@@ -1254,5 +1254,29 @@
     "category": "physique",
     "effect": "debuff_attaque",
     "probas_effect": 0.5
+  },
+  {
+    "name": "Tranch Herbe",
+    "type": "plante",
+    "damage": 55,
+    "category": "physique",
+    "effect": null,
+    "probas_effect": null
+  },
+   {
+    "name": "Eco-Sphere",
+    "type": "plante",
+    "damage": 90,
+    "category": "special",
+    "effect": "debuff_defense_spe",
+    "probas_effect": 0.5
+  },
+  {
+    "name": "Megaphone",
+    "type": "normal",
+    "damage": 90,
+    "category": "special",
+    "effect": null,
+    "probas_effect": null
   }
 ]

@@ -7,8 +7,7 @@
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10161.png",
         "attacks": [
             "Jackpot",
-            "Griffe",
-            "Danse Lames"
+            "Griffe"
         ],
         "stats": {
             "hp": 50,
@@ -34,7 +33,7 @@
         "attacks": [
             "Jackpot",
             "Griffe",
-            "Danse Lames"
+            "Griffe Acier"
         ],
         "stats": {
             "hp": 70,
@@ -58,9 +57,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10162.png",
         "attacks": [
-            "Écrasement",
-            "Double Pied",
-            "Empal’Korne"
+            "Ecrasement",
+            "Psyko"
         ],
         "stats": {
             "hp": 50,
@@ -85,9 +83,10 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10163.png",
         "attacks": [
-            "Jackpot",
-            "Danse Lames",
-            "Écrasement"
+            "Ecrasement",
+            "Psyko",
+            "Calinerie"
+
         ],
         "stats": {
             "hp": 65,
@@ -112,8 +111,7 @@
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10164.png",
         "attacks": [
             "Jackpot",
-            "Écrasement",
-            "Coup d’Boule"
+            "Psyko"
         ],
         "stats": {
             "hp": 90,
@@ -138,9 +136,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10165.png",
         "attacks": [
-            "Ultimapoing",
-            "Jackpot",
-            "Poing Feu"
+            "Psyko",
+            "Bomb-Beurk"
         ],
         "stats": {
             "hp": 95,
@@ -165,9 +162,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10172.png",
         "attacks": [
-            "Ultimapoing",
-            "Jackpot",
-            "Poing Feu"
+            "Psyko",
+            "Bomb-Beurk"
         ],
         "stats": {
             "hp": 95,
@@ -191,9 +187,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10166.png",
         "attacks": [
-            "Coupe-Vent",
-            "Danse Lames",
-            "Vol"
+            "Mawashi Geri"
         ],
         "stats": {
             "hp": 52,
@@ -217,9 +211,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/865.png",
         "attacks": [
-            "Coupe-Vent",
-            "Danse Lames",
-            "Vol"
+            "Mawashi Geri"
         ],
         "stats": {
             "hp": 62,
@@ -244,9 +236,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10167.png",
         "attacks": [
-            "Charge",
-            "Plaquage",
-            "Bélier"
+            "Bomb-Beurk",
+            "Eclat Magique"
         ],
         "stats": {
             "hp": 65,
@@ -271,9 +262,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10168.png",
         "attacks": [
-            "Écras’Face",
-            "Poing Comète",
-            "Ultimapoing"
+            "Psyko",
+            "Laser Glace"
         ],
         "stats": {
             "hp": 50,
@@ -298,9 +288,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/866.png",
         "attacks": [
-            "Écras’Face",
-            "Poing Comète",
-            "Ultimapoing"
+            "Psyko",
+            "Laser Glace"
         ],
         "stats": {
             "hp": 80,
@@ -325,9 +314,9 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10169.png",
         "attacks": [
-            "Tornade",
-            "Vol",
-            "Bélier"
+            "Psyko",
+            "Lame d'Air"
+
         ],
         "stats": {
             "hp": 90,
@@ -352,9 +341,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10170.png",
         "attacks": [
-            "Vol",
-            "Ultimawashi",
-            "Bélier"
+            "Lame d'Air",
+            "Aura Sphere"
         ],
         "stats": {
             "hp": 90,
@@ -379,9 +367,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10171.png",
         "attacks": [
-            "Tornade",
-            "Cru-Ailes",
-            "Vol"
+            "Lame d'Air",
+            "Tranche-Nuit"
         ],
         "stats": {
             "hp": 90,
@@ -405,9 +392,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10173.png",
         "attacks": [
-            "Charge",
-            "Plaquage",
-            "Entrave"
+            "Balle Ombre"
         ],
         "stats": {
             "hp": 60,
@@ -431,9 +416,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/864.png",
         "attacks": [
-            "Charge",
-            "Plaquage",
-            "Dard-Nuée"
+            "Balle Ombre"
         ],
         "stats": {
             "hp": 60,
@@ -458,9 +441,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10174.png",
         "attacks": [
-            "Jet de Sable",
-            "Coup d’Boule",
-            "Charge"
+            "Machouille"
         ],
         "stats": {
             "hp": 38,
@@ -485,9 +466,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10175.png",
         "attacks": [
-            "Jet de Sable",
-            "Coup d’Boule",
-            "Charge"
+            "Machouille"
         ],
         "stats": {
             "hp": 78,
@@ -512,9 +491,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/862.png",
         "attacks": [
-            "Ultimapoing",
-            "Poing Feu",
-            "Poing Glace"
+            "Machouille"
         ],
         "stats": {
             "hp": 93,
@@ -539,7 +516,6 @@
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10176.png",
         "attacks": [
             "Ultimapoing",
-            "Poing Feu",
             "Poing Glace"
         ],
         "stats": {
@@ -565,7 +541,6 @@
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10177.png",
         "attacks": [
             "Ultimapoing",
-            "Poing Feu",
             "Poing Glace"
         ],
         "stats": {
@@ -591,9 +566,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10179.png",
         "attacks": [
-            "Souplesse",
-            "Entrave",
-            "Cage Éclair"
+            "Seisme",
+            "Balle Ombre"
         ],
         "stats": {
             "hp": 38,
@@ -618,9 +592,8 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/867.png",
         "attacks": [
-            "Souplesse",
-            "Entrave",
-            "Ultralaser"
+            "Seisme",
+            "Balle Ombre"
         ],
         "stats": {
             "hp": 58,
@@ -645,9 +618,7 @@
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10180.png",
         "attacks": [
-            "Étreinte",
-            "Charge",
-            "Pistolet à O"
+            "Seisme"
         ],
         "stats": {
             "hp": 109,
