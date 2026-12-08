@@ -564,8 +564,8 @@
     "type": "electrique",
     "damage": 90,
     "category": "speciale",
-    "effect": null,
-    "probas_effect": null
+    "effect": "paralysis",
+    "probas_effect": 0.5
   },
   {
     "name": "Tranche",
@@ -764,8 +764,8 @@
     "type": "electrik",
     "damage": 75,
     "category": "speciale",
-    "effect": null,
-    "probas_effect": null
+    "effect": "paralysis",
+    "probas_effect": 0.5
   },
   {
     "name": "Double Pied",
@@ -964,8 +964,8 @@
     "type": "feu",
     "damage": 75,
     "category": "physique",
-    "effect": null,
-    "probas_effect": null
+    "effect": "brule",
+    "probas_effect": 0.5
   },
   {
     "name": "Close Combat",
