@@ -198,8 +198,12 @@ def get_badges_by_region(user_id):
     with open(os.path.join(BASE_DIR, "badges.json"), encoding="utf-8") as badges_file:
         badge_catalog = json.load(badges_file)
 
+    rocket_active = is_rocket_event_active()
     regions = []
     for generation, region in enumerate(BATTLE_DATA.regions, start=1):
+        # Les badges Team Rocket ne sont visibles que pendant l'event Rocket
+        if region["id"] == "rocket" and not rocket_active:
+            continue
         badges = []
         for badge in badge_catalog:
             if badge.get("generation") != generation:
