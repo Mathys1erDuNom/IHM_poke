@@ -151,7 +151,7 @@ if (setup && form) {
       const option = document.createElement("option");
       option.value = "predefined";
       option.dataset.teamId = team.id;
-      option.textContent = team.name;
+      option.textContent = team.defeated ? `${team.name} ✔ (déjà vaincu)` : team.name;
       enemyMode.appendChild(option);
     });
   }

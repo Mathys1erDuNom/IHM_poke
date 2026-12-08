@@ -1,0 +1,392 @@
+[
+  {
+    "id": "adversaire_rocket_jessie",
+    "name": "Jessie",
+    "repliques": {
+      "start": "",
+      "switch": "Giovanni nous a confié ces Pokémon, et je ne compte certainement pas te les rendre ! Prépare-toi à affronter la Team Rocket !",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Abo",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Arbok",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Qulbutoke",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_james",
+    "name": "James",
+    "repliques": {
+      "start": "",
+      "switch": "Oh ... tu es vraiment venu jusqu'ici ? Je dois recconnaître que tu es plus tenace que prévu. Je suis désolé, mais tu vas devoir passer par moi !",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Smogo",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Empiflor",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Miasmax",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_butch",
+    "name": "Butch",
+    "repliques": {
+      "start": "",
+      "switch": "Tu crois pouvoir nous tenir tête ? Nous ne sommes pas de simples sbires. Si tu veux avancer dans cette région, tu vas devoir montrer ce que tu vaux !",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Arbok",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Foretress",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Tyranocif",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_cassidy",
+    "name": "Cassidy",
+    "repliques": {
+      "start": "",
+      "switch": "Encore un dresseur qui pense pouvoir arrêter la Team Rocket ...  Vous êtes tous les mêmes. Voyons si tu es capable de les récupérer.",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Rattata",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Demolosse",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Grolem",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_proton",
+    "name": "Proton",
+    "repliques": {
+      "start": "",
+      "switch": "Tu as réussi à vaincre plusieurs de nos membres. Impressionnant. Mais tu viens de pénétrer sur mon territoire. Je suis Proton, l'un des Admins de la Team Rocket. Tu ne passeras pas.",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Smogogo",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Arbok",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Migalos",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_ariana",
+    "name": "Ariana",
+    "repliques": {
+      "start": "",
+      "switch": "Tu as vaincu mes collègues. Tu as traversé toute la région. Et maintenant, tu crois pouvoir atteindre Giovanni ? Quelle erreur. Je suis Ariana, l'une des Admins de la Team Rocket. Ton aventure s'arrête ici.",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Arbok_shiny",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Rafflesia",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Tenefix",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_archer",
+    "name": "Archer",
+    "repliques": {
+      "start": "",
+      "switch": "Alors c'est toi... Le dresseur qui pose problème à mes hommes depuis le début. Tu as réussi à traverser la région et à vaincre nos meilleurs éléments. Mais tu as fait une erreur en venant jusqu'ici. Giovanni ne doit pas être dérangé.",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Demolosse",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Empiflor",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Rafflesia",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  },
+  {
+    "id": "adversaire_rocket_giovanni",
+    "name": "Giovanni",
+    "repliques": {
+      "start": "",
+      "switch": "Te voilà enfin. Tu as traversé ma région. Tu as vaincu mes hommes, mes Admins et même mes meilleurs dresseurs. Tout cela pour récupérer quelques Pokémon... Je dois reconnaître que ta détermination est impressionnante. Mais tu es arrivé au bout de ton chemin.",
+      "lose_pokemon": "Oh non… il a été vaincu…",
+      "win": "Aahaha je le savais",
+      "lose": "Je reconnais ta force. Tu as gagné."
+    },
+    "pokemon": [
+      {
+        "name": "Persian",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Nidoking",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Nidoqueen",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Rhinastoc",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      },
+      {
+        "name": "Mewtwo_shiny",
+        "ivs": {
+          "hp": 31,
+          "attack": 31,
+          "defense": 31,
+          "special_attack": 31,
+          "special_defense": 31,
+          "speed": 31
+        }
+      }
+    ]
+  }
+]

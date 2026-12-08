@@ -15,6 +15,7 @@ REGION_NAMES = {
     "hoenn": "Hoenn",
     "sinnoh": "Sinnoh",
     "unys": "Unys",
+    "rocket": "Rocket",
 }
 
 
