@@ -46,7 +46,6 @@
           "speed": 31
         }
       }
-      
     ],
     "badge": "Machine_James"
   },
@@ -122,7 +121,6 @@
           "speed": 31
         }
       }
-
     ],
     "badge": "Machine_Proton"
   },
@@ -138,7 +136,7 @@
     },
     "pokemon": [
       {
-        "name": "Arbok_shiny",
+        "name": "Arbok",
         "ivs": {
           "hp": 31,
           "attack": 31,
