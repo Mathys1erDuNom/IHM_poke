@@ -118,14 +118,6 @@ def ensure_table_exists():
                 UNIQUE(user_id, badge_id)
             );
         """)
-        cur.execute("""
-            CREATE TABLE IF NOT EXISTS trainer_victories (
-                user_id TEXT,
-                region_id TEXT,
-                team_id TEXT,
-                UNIQUE(user_id, region_id, team_id)
-            );
-        """)
         conn.commit()
     finally:
         conn.close()
@@ -161,10 +153,13 @@ def get_leaderboard(discord_user=None):
     ]
 
 
-def get_defeated_trainers(user_id):
+def get_owned_badge_names(user_id):
     with get_cursor() as cur:
-        cur.execute("SELECT region_id, team_id FROM trainer_victories WHERE user_id = %s", (str(user_id),))
-        return {(row["region_id"], row["team_id"]) for row in cur.fetchall()}
+        cur.execute("SELECT badge_id FROM badges WHERE user_id = %s", (str(user_id),))
+        owned_ids = {row["badge_id"] for row in cur.fetchall()}
+    with open(os.path.join(BASE_DIR, "badges.json"), encoding="utf-8") as badges_file:
+        badge_catalog = json.load(badges_file)
+    return {badge["name"] for badge in badge_catalog if badge["id"] in owned_ids}
 
 
 def is_rocket_event_active():
@@ -187,9 +182,10 @@ def regions_visibles(user_id):
 
 
 def regions_with_defeated(user_id):
-    defeated = get_defeated_trainers(user_id)
+    # Un dresseur est "déjà vaincu" seulement si le joueur possède son badge
+    owned_badges = get_owned_badge_names(user_id)
     return [
-        {**region, "teams": [{**team, "defeated": (region["id"], team["id"]) in defeated} for team in region["teams"]]}
+        {**region, "teams": [{**team, "defeated": team.get("badge") in owned_badges} for team in region["teams"]]}
         for region in BATTLE_DATA.regions
     ]
 
@@ -441,7 +437,6 @@ def create_battle():
 
     state = BATTLE_ENGINE.create_battle(player_team, enemy_team, mode=mode, wave=wave)
     if mode == "team" and enemy_mode == "predefined":
-        state["team_ref"] = {"region_id": region_id, "team_id": team_id}
         with open(os.path.join(BASE_DIR, "badges.json"), encoding="utf-8") as badges_file:
             badge_catalog = json.load(badges_file)
         badge = next((item for item in badge_catalog if item["name"] == trainer.get("badge")), None)
@@ -624,13 +619,6 @@ def play_battle_turn(battle_id):
                 BATTLE_ENGINE.advance_wave(state, enemy_team)
             if state.get("mode") == "waves":
                 state["wave_tier"] = BATTLE_ENEMIES.wave_info(state["wave"])
-            if state.get("status") == "won" and state.get("team_ref") and not state.get("victory_recorded"):
-                cur.execute("""
-                    INSERT INTO trainer_victories (user_id, region_id, team_id)
-                    VALUES (%s, %s, %s)
-                    ON CONFLICT DO NOTHING
-                """, (discord_user["id"], state["team_ref"]["region_id"], state["team_ref"]["team_id"]))
-                state["victory_recorded"] = True
             if state.get("status") == "won" and state.get("badge_id") and not state.get("badge_awarded"):
                 cur.execute("""
                     INSERT INTO badges (user_id, badge_id)
