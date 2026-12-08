@@ -302,58 +302,58 @@
 
     {
         "id": 100,
-        "name": "Machine Jessie",
-        "image": "images/badges/100.png",
+        "name": "Machine_Jessie",
+        "image": "images/badges/Machine_Jessie.png",
         "description": "Obtenu après avoir Jessie",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 101,
-        "name": "Machine James",
-        "image": "images/badges/100.png",
+        "name": "Machine_James",
+        "image": "images/badges/Machine_James.png",
         "description": "Obtenu après avoir James",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 102,
-        "name": "Machine Butch",
-        "image": "images/badges/100.png",
+        "name": "Machine_Butch",
+        "image": "images/badges/Machine_Butch.png",
         "description": "Obtenu après avoir Butch",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 103,
-        "name": "Machine Cassidy",
-        "image": "images/badges/100.png",
+        "name": "Machine_Cassidy",
+        "image": "images/badges/Machine_Cassidy.png",
         "description": "Obtenu après avoir Cassidy",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 104,
-        "name": "Machine Proton",
-        "image": "images/badges/100.png",
+        "name": "Machine_Proton",
+        "image": "images/badges/Machine_Proton.png",
         "description": "Obtenu après avoir Proton",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 105,
-        "name": "Machine Ariana",
-        "image": "images/badges/100.png",
+        "name": "Machine_Ariana",
+        "image": "images/badges/Machine_Ariana.png",
         "description": "Obtenu après avoir Ariana",
-        "generation": 0
+        "generation": 6
     },
     {
         "id": 106,
-        "name": "Machine Archer",
-        "image": "images/badges/100.png",
+        "name": "Machine_Archer",
+        "image": "images/badges/Machine_Archer.png",
         "description": "Obtenu après avoir Archer",
-        "generation": 0
+        "generation": 6
     }, {
         "id": 107,
-        "name": "Machine Giovanni",
-        "image": "images/badges/100.png",
+        "name": "Machine_Giovanni",
+        "image": "images/badges/Machine_Giovanni.png",
         "description": "Obtenu après avoir Giovanni",
-        "generation": 0
+        "generation": 6
     }
 
 

@@ -43,7 +43,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Jessie"
   },
   {
     "id": "adversaire_rocket_james",
@@ -89,7 +90,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_James"
   },
   {
     "id": "adversaire_rocket_butch",
@@ -135,7 +137,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Butch"
   },
   {
     "id": "adversaire_rocket_cassidy",
@@ -181,7 +184,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Cassidy"
   },
   {
     "id": "adversaire_rocket_proton",
@@ -227,7 +231,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Proton"
   },
   {
     "id": "adversaire_rocket_ariana",
@@ -273,7 +278,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Ariana"
   },
   {
     "id": "adversaire_rocket_archer",
@@ -319,7 +325,8 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Archer"
   },
   {
     "id": "adversaire_rocket_giovanni",
@@ -387,6 +394,7 @@
           "speed": 31
         }
       }
-    ]
+    ],
+    "badge": "Machine_Giovanni"
   }
 ]

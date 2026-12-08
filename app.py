@@ -167,6 +167,25 @@ def get_defeated_trainers(user_id):
         return {(row["region_id"], row["team_id"]) for row in cur.fetchall()}
 
 
+def is_rocket_event_active():
+    try:
+        with get_cursor() as cur:
+            cur.execute("""
+                SELECT active AND (ends_at IS NULL OR ends_at > now()) AS actif
+                FROM event_status WHERE event_name = 'rocket'
+            """)
+            row = cur.fetchone()
+        return bool(row and row["actif"])
+    except psycopg2.Error:
+        return False
+
+
+def regions_visibles(user_id):
+    # La région Rocket n'est proposée que pendant l'event Rocket
+    rocket_active = is_rocket_event_active()
+    return [region for region in regions_with_defeated(user_id) if region["id"] != "rocket" or rocket_active]
+
+
 def regions_with_defeated(user_id):
     defeated = get_defeated_trainers(user_id)
     return [
@@ -353,7 +372,7 @@ def combat_setup():
         "combat_select.html",
         discord_user=discord_user,
         pokemon=pokemon,
-        regions=regions_with_defeated(discord_user["id"]),
+        regions=regions_visibles(discord_user["id"]),
         max_team_size=BATTLE_DATA.config["combat"]["max_team_size"],
     )
 
@@ -385,6 +404,8 @@ def create_battle():
     region = BATTLE_DATA.get_region(region_id) if mode == "team" else None
     if mode == "team" and not region:
         return jsonify({"error": "Région invalide."}), 400
+    if mode == "team" and region_id == "rocket" and not is_rocket_event_active():
+        return jsonify({"error": "La région Rocket n'est disponible que pendant l'event Rocket."}), 400
     if not isinstance(names, list) or not names or len(names) > max_team_size:
         return jsonify({"error": f"Choisis entre 1 et {max_team_size} Pokémon."}), 400
     if any(not isinstance(name, str) for name in names) or len(set(names)) != len(names):
