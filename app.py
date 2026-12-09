@@ -33,6 +33,7 @@ DISCORD_NAME_OVERRIDES = {
     "763820311098425356": "Maelys",
     "280745299981500418": "Jean Prout",
     "406861648415031297": "TurbbbooGlen",
+    "341614540334825472": "LeGauth"
 }
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
