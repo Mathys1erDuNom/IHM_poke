@@ -558,7 +558,7 @@ def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
         attacks = target_species.get("attacks", attacks)
         xp_evo = target_species.get("xp_evo", -1)
         evo = normalize_evolution_data(target_species.get("evo"))
-        current_xp = 0
+        current_xp = current_xp - owned_xp_evo  # l'XP au-delà du seuil reste sur la nouvelle espèce
 
     cur.execute("""
         UPDATE new_captures
