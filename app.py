@@ -285,6 +285,8 @@ def load_pokemon_catalog():
     for filename in sorted(os.listdir(POKEMON_DATA_DIR)):
         if not filename.lower().endswith(".json"):
             continue
+        if filename.lower().startswith("pokemon_mega"):  # pas de méga-évolutions dans les récompenses du quiz
+            continue
         file_path = os.path.join(POKEMON_DATA_DIR, filename)
         with open(file_path, encoding="utf-8") as pokemon_file:
             entries = json.load(pokemon_file)
