@@ -235,6 +235,29 @@ class BattleRouteTests(unittest.TestCase):
             self.assertEqual(won.status_code, 200, won.json)
         return won
 
+    def test_xp_gain_chains_evolutions_and_keeps_surplus(self):
+        bulbasaur = self.site.BATTLE_DATA.pokemon_by_id["bulbizarre"]
+        ivy = self.site.BATTLE_DATA.pokemon_by_id["herbizarre"]
+        first_threshold = int(bulbasaur["xp_evo"])
+        second_threshold = int(ivy["xp_evo"])
+        self.database.captures.append({
+            "name": "Bulbizarre",
+            "ivs": {stat: 0 for stat in bulbasaur["base_stats"]},
+            "stats": dict(bulbasaur["base_stats"]),
+            "image": bulbasaur["image"],
+            "type": bulbasaur["type"],
+            "attacks": bulbasaur["attacks"],
+            "current_xp": 0,
+            "xp_evo": first_threshold,
+            "evo": bulbasaur["evo"],
+        })
+        gain = first_threshold + second_threshold + 5
+        message = self.site.award_trainer_xp(FakeCursor(self.database), "trainer-1", "Bulbizarre", gain)
+        final = self.database.captures[1]
+        self.assertNotEqual(final["name"], "Herbizarre")
+        self.assertEqual(final["current_xp"], 5)
+        self.assertIn("évolue", message)
+
     def test_predefined_trainer_victory_awards_badge_once(self):
         bulbasaur = self.site.BATTLE_DATA.pokemon_by_id["bulbizarre"]
         bulbasaur_ivs = {stat: 10 for stat in bulbasaur["base_stats"]}

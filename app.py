@@ -506,9 +506,22 @@ def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
     owned_xp_evo = int(owned.get("xp_evo", -1) or -1)
     target_species = None
     max_bonus = False
+    evolutions = 0
     if evolution_name and evolution_name != "pas evo" and owned_xp_evo > 0:
-        if current_xp >= owned_xp_evo:
-            target_species = BATTLE_DATA.pokemon_by_id.get(normalize_name(evolution_name))
+        # L'XP au-delà du seuil suit le Pokémon ; il peut enchaîner plusieurs évolutions dans le même gain.
+        while evolution_name and evolution_name != "pas evo" and owned_xp_evo > 0 and current_xp >= owned_xp_evo:
+            next_species = BATTLE_DATA.pokemon_by_id.get(normalize_name(evolution_name))
+            if not next_species:
+                break
+            target_species = next_species
+            evolutions += 1
+            current_xp -= owned_xp_evo
+            evolution_name = normalize_evolution_data(next_species.get("evo")).get("name")
+            owned_xp_evo = int(next_species.get("xp_evo", -1) or -1)
+        if target_species and (not evolution_name or evolution_name == "pas evo") and owned_xp_evo > 0 and current_xp >= owned_xp_evo:
+            # Dernière forme sans évolution : même règle que le bonus maximum.
+            current_xp = owned_xp_evo
+            max_bonus = True
     elif owned_xp_evo > 0:
         # Sans évolution : current_xp == xp_evo marque le bonus déjà reçu, plus d'XP ensuite.
         if old_xp == owned_xp_evo:
@@ -522,7 +535,7 @@ def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
     base_stats = target_species["base_stats"] if target_species else species["base_stats"]
     for stat, base_stat in base_stats.items():
         old_iv = max(0, min(31, int(current_ivs.get(stat, 0) or 0)))
-        new_iv = min(31, old_iv + 4) if target_species or max_bonus else old_iv
+        new_iv = min(31, old_iv + 4 * evolutions + (4 if max_bonus else 0))
         ivs[stat] = new_iv
         if target_species:
             stats[stat] = max(1, int(base_stat) + new_iv)
@@ -558,7 +571,6 @@ def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
         attacks = target_species.get("attacks", attacks)
         xp_evo = target_species.get("xp_evo", -1)
         evo = normalize_evolution_data(target_species.get("evo"))
-        current_xp = current_xp - owned_xp_evo  # l'XP au-delà du seuil reste sur la nouvelle espèce
 
     cur.execute("""
         UPDATE new_captures
