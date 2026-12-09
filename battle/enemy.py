@@ -80,8 +80,7 @@ class EnemyGenerator:
         )
 
     def random_wave_team(self, wave):
-        sizes = self.config["wave_team_sizes"]
-        team_size = sizes[min(max(0, wave - 1), len(sizes) - 1)]
+        team_size = self._tier_for_wave(wave)["team_size"]
         return self.random_team(team_size, difficulty=wave)
 
     def predefined_team(self, team_id, iv_min=None, iv_max=None, region_id=None):
