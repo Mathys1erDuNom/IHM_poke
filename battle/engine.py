@@ -384,7 +384,9 @@ class BattleEngine:
             raise ValueError("La prochaine vague doit avoir une équipe ennemie.")
         for pokemon in state["player_team"]:
             pokemon["hp"] = pokemon["max_hp"]
-        add_log(state, "Ton équipe récupère tous ses PV !", "heal")
+            pokemon["status"] = None
+            pokemon["status_turns"] = 0
+        add_log(state, "Ton équipe récupère tous ses PV et ses statuts !", "heal")
         state["wave"] += 1
         state["enemy_team"] = enemy_team
         state["enemy_active"] = 0
