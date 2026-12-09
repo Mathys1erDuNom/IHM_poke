@@ -48,14 +48,6 @@
     "probas_effect": null
   },
   {
-    "name": "Vampigraine",
-    "type": "plante",
-    "damage": 0,
-    "category": "statut",
-    "effect": "recuperation",
-    "probas_effect": null
-  },
-  {
     "name": "Canon Graine",
     "type": "plante",
     "damage": 40,
@@ -76,7 +68,7 @@
     "type": "feu",
     "damage": 90,
     "category": "speciale",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 0.5
   },
   {
@@ -116,7 +108,7 @@
     "type": "feu",
     "damage": 0,
     "category": "statut",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 1
   },
   {
@@ -133,22 +125,6 @@
     "damage": 40,
     "category": "physique",
     "effect": null,
-    "probas_effect": null
-  },
-  {
-    "name": "Groz’Yeux",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse defense",
-    "probas_effect": null
-  },
-  {
-    "name": "Rugissement",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse attaque",
     "probas_effect": null
   },
   {
@@ -184,22 +160,6 @@
     "probas_effect": null
   },
   {
-    "name": "Poudre Dodo",
-    "type": "plante",
-    "damage": 0,
-    "category": "statut",
-    "effect": "sommeil",
-    "probas_effect": null
-  },
-  {
-    "name": "Parfum",
-    "type": "plante",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse esquive",
-    "probas_effect": null
-  },
-  {
     "name": "Dard-Venin",
     "type": "poison",
     "damage": 15,
@@ -224,36 +184,12 @@
     "probas_effect": null
   },
   {
-    "name": "Jet de Sable",
-    "type": "sol",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse precision",
-    "probas_effect": null
-  },
-  {
-    "name": "Armure",
-    "type": "acier",
-    "damage": 0,
-    "category": "statut",
-    "effect": "augmente defense",
-    "probas_effect": null
-  },
-  {
     "name": "Laser Glace",
     "type": "glace",
     "damage": 90,
     "category": "speciale",
     "effect": "freeze",
     "probas_effect": 0.5
-  },
-  {
-    "name": "Charme",
-    "type": "fee",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse attaque",
-    "probas_effect": null
   },
   {
     "name": "Choc Psy",
@@ -277,14 +213,6 @@
     "damage": 90,
     "category": "speciale",
     "effect": null,
-    "probas_effect": null
-  },
-  {
-    "name": "Bluff",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "vole objet",
     "probas_effect": null
   },
   {
@@ -328,30 +256,6 @@
     "probas_effect": null
   },
   {
-    "name": "Brouillard",
-    "type": "glace",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse precision",
-    "probas_effect": null
-  },
-  {
-    "name": "Transformation",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "copie",
-    "probas_effect": null
-  },
-  {
-    "name": "Trempette",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "aucun",
-    "probas_effect": null
-  },
-  {
     "name": "Plaquage",
     "type": "normal",
     "damage": 85,
@@ -376,14 +280,6 @@
     "probas_effect": null
   },
   {
-    "name": "Trempette",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "aucun",
-    "probas_effect": null
-  },
-  {
     "name": "Seisme",
     "type": "sol",
     "damage": 100,
@@ -397,22 +293,6 @@
     "damage": 80,
     "category": "speciale",
     "effect": null,
-    "probas_effect": null
-  },
-  {
-    "name": "Atterrissage",
-    "type": "vol",
-    "damage": 0,
-    "category": "statut",
-    "effect": "recuperation",
-    "probas_effect": null
-  },
-  {
-    "name": "Bouclier",
-    "type": "acier",
-    "damage": 0,
-    "category": "statut",
-    "effect": "augmente defense",
     "probas_effect": null
   },
   {
@@ -432,22 +312,6 @@
     "probas_effect": 0.5
   },
   {
-    "name": "Chant",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "endormissement",
-    "probas_effect": null
-  },
-  {
-    "name": "Constriction",
-    "type": "normal",
-    "damage": 10,
-    "category": "physique",
-    "effect": "ralentissement",
-    "probas_effect": null
-  },
-  {
     "name": "Corps Perdu",
     "type": "normal",
     "damage": 60,
@@ -464,14 +328,6 @@
     "probas_effect": null
   },
   {
-    "name": "Gaz Toxik",
-    "type": "poison",
-    "damage": 0,
-    "category": "statut",
-    "effect": "empoisonnement grave",
-    "probas_effect": null
-  },
-  {
     "name": "Lance-Pierre",
     "type": "roche",
     "damage": 30,
@@ -485,14 +341,6 @@
     "damage": 120,
     "category": "speciale",
     "effect": null,
-    "probas_effect": null
-  },
-  {
-    "name": "Lechouille",
-    "type": "spectre",
-    "damage": 30,
-    "category": "physique",
-    "effect": "ralentissement",
     "probas_effect": null
   },
   {
@@ -544,22 +392,6 @@
     "probas_effect": null
   },
   {
-    "name": "Siphon",
-    "type": "eau",
-    "damage": 20,
-    "category": "physique",
-    "effect": "recuperation",
-    "probas_effect": null
-  },
-  {
-    "name": "Spore",
-    "type": "plante",
-    "damage": 0,
-    "category": "statut",
-    "effect": "sommeil",
-    "probas_effect": 1
-  },
-  {
     "name": "Tonnerre",
     "type": "electrique",
     "damage": 90,
@@ -573,22 +405,6 @@
     "damage": 70,
     "category": "physique",
     "effect": null,
-    "probas_effect": null
-  },
-  {
-    "name": "Teleport",
-    "type": "psy",
-    "damage": 0,
-    "category": "statut",
-    "effect": "fuite",
-    "probas_effect": null
-  },
-  {
-    "name": "Ultrason",
-    "type": "normal",
-    "damage": 0,
-    "category": "statut",
-    "effect": "baisse precision",
     "probas_effect": null
   },
   {
@@ -668,7 +484,7 @@
     "type": "feu",
     "damage": 75,
     "category": "speciale",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 0.5
   },
   {
@@ -964,7 +780,7 @@
     "type": "feu",
     "damage": 75,
     "category": "physique",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 0.5
   },
   {
@@ -1148,7 +964,7 @@
     "type": "feu",
     "damage": 95,
     "category": "special",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 0.5
   },
   {
@@ -1172,7 +988,7 @@
     "type": "feu",
     "damage": 110,
     "category": "special",
-    "effect": "brule",
+    "effect": "burn",
     "probas_effect": 0.5
   },
   {
@@ -1223,7 +1039,7 @@
     "effect": null,
     "probas_effect": null
   },
-   {
+  {
     "name": "Aboiement",
     "type": "tenebres",
     "damage": 55,
@@ -1263,7 +1079,7 @@
     "effect": null,
     "probas_effect": null
   },
-   {
+  {
     "name": "Eco-Sphere",
     "type": "plante",
     "damage": 90,
