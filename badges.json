@@ -190,8 +190,8 @@
     },
     {
         "id": 26,
-        "name": "Badge_Forêt",
-        "image": "images/badges/Badge_Forêt.png",
+        "name": "Badge_Foret",
+        "image": "images/badges/Badge_Foret.png",
         "description": "Obtenu après avoir vaincu Flo, la champion de l'arène Plante",
         "generation": 4
     }, 
