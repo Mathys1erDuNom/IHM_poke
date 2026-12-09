@@ -1,22 +1,132 @@
 [
   {
     "question": "Quel personnage de Fear and Hunger, entre dans le donjon, afin de récupérer de l'argent ?",
-    "options": ["Cahara", "D'arce", "Enki", "Ragnvaldr"],
+    "options": [
+      "Cahara",
+      "D'arce",
+      "Enki",
+      "Ragnvaldr"
+    ],
     "answer": "Cahara"
   },
   {
     "question": "Quel personnage de Fear and Hunger, entre dans le donjon afin de tuer LeGarde et venger son peuple ?",
-    "options": ["D'arce", "Enki", "Ragnvaldr", "Cahara"],
+    "options": [
+      "D'arce",
+      "Enki",
+      "Ragnvaldr",
+      "Cahara"
+    ],
     "answer": "Ragnvaldr"
   },
   {
     "question": "Quel personnage de Fear and Hunger, entre dans le donjon afin de sauver LeGarde ?",
-    "options": ["Ragnvaldr", "Cahara", "D'arce", "Enki"],
+    "options": [
+      "Ragnvaldr",
+      "Cahara",
+      "D'arce",
+      "Enki"
+    ],
     "answer": "D'arce"
   },
   {
     "question": "Quel personnage de Fear and Hunger, entre dans le donjon afin de devenir une divinité ?",
-    "options": ["Enki", "Ragnvaldr", "Cahara", "D'arce"],
+    "options": [
+      "Enki",
+      "Ragnvaldr",
+      "Cahara",
+      "D'arce"
+    ],
     "answer": "Enki"
+  },
+  {
+    "question": "Quelle divinité est la déesse de l'amour, de la luxure et de la création, censée avoir créé les hommes et les femmes à l'aube des temps ?",
+    "options": [
+      "Gro-goroth",
+      "Sylvian",
+      "Betel",
+      "Nilvan"
+    ],
+    "answer": "Sylvian"
+  },
+  {
+    "question": "Quel dieu de la destruction réclame du sang versé et des sacrifices humains en son nom ?",
+    "options": [
+      "Sylvian",
+      "Valteil",
+      "Gro-goroth",
+      "Francóis"
+    ],
+    "answer": "Gro-goroth"
+  },
+  {
+    "question": "Quelle divinité obscure, adorée par les parias et les insectes, peut créer des mutants par sa noirceur corruptrice ?",
+    "options": [
+      "Alll-mer",
+      "God of the Depths",
+      "Tormented One",
+      "Betel"
+    ],
+    "answer": "God of the Depths"
+  },
+  {
+    "question": "Quelle divinité a créé les grandes bibliothèques de Ma'habre pour stocker le savoir du monde ?",
+    "options": [
+      "Valteil",
+      "Nas'hrah",
+      "Betel",
+      "Nilvan"
+    ],
+    "answer": "Betel"
+  },
+  {
+    "question": "Quelle entité sans peau, enchaînée pour l'éternité, inflige l'agonie aux créatures dans les sanctuaires de Ma'habre ?",
+    "options": [
+      "Francóis",
+      "Tormented One",
+      "Nilvan",
+      "Valteil"
+    ],
+    "answer": "Tormented One"
+  },
+  {
+    "question": "Quel Ascendant est né à Jettaiah, a été arrêté puis crucifié, s'est élevé à Ma'habre, et a ensuite massacré les rois et les sultans ?",
+    "options": [
+      "Nilvan",
+      "Francóis",
+      "Gro-goroth",
+      "Alll-mer"
+    ],
+    "answer": "Alll-mer"
+  },
+  {
+    "question": "Quelle divinité, qui représente l'obscurité et la souffrance humaine, a commencé sa vie comme une fille humaine et est l'enfant du dieu Nilvan et de Le'garde ?",
+    "options": [
+      "Sylvian",
+      "God of Fear and Hunger",
+      "Betel",
+      "Gro-goroth"
+    ],
+    "answer": "God of Fear and Hunger"
+  },
+  {
+    "question": "Quel Nouveau Dieu, surnommé « le Dominateur », a d'abord voulu unifier les terres en guerre avant de conclure que tout était vain ?",
+    "options": [
+      "Nilvan",
+      "Valteil",
+      "Francóis",
+      "Nas'hrah"
+    ],
+    "answer": "Francóis"
+  },
+  {
+    "question": "Quel Nouveau Dieu, surnommé « l'Éternel », voulait exister éternellement et a eu un enfant avec un homme prophétisé ?",
+    "options": [
+      "Francóis",
+      "Nilvan",
+      "Betel",
+      "Sylvian"
+    ],
+    "answer": "Nilvan"
   }
 ]
