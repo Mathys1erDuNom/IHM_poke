@@ -122,9 +122,9 @@
   "enemy_generation": {
     "team_mode": {"iv_min": 0, "iv_max": 31},
     "wave_iv_progression": {"every_waves": 5, "minimum_gain": 5, "minimum_start": 0, "maximum": 31},
-    "wave_shiny_odds": 1,
+    "wave_shiny_odds": 64,
     "wave_tiers": [
-      {"name": "Débutant I", "waves": [1, 5], "team_size": 2, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 180, "base_stat_max": 250},
+      {"name": "Débutant I", "waves": [1, 5], "team_size": 2, "reward_crocodollars": 200, "reward_xp": 1000, "base_stat_min": 180, "base_stat_max": 250},
       {"name": "Débutant II", "waves": [6, 10], "team_size": 2, "reward_crocodollars": 20, "reward_xp": 1000, "base_stat_min": 250, "base_stat_max": 300},
       {"name": "Intermédiaire I", "waves": [11, 15], "team_size": 3, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 300, "base_stat_max": 350},
       {"name": "Intermédiaire II", "waves": [16, 20], "team_size": 3, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 350, "base_stat_max": 400},
