@@ -422,7 +422,7 @@ function buildXpBlock(pokemon) {
 
 function buildEvoBlock(pokemon) {
   const evo = pokemon.evo;
-  if (!evo || evo.name === "pas evo" || !evo.name) return "";
+  if (!evo || evo.name === "pas evo" || !evo.name) return `<div class="evo-note">Pas d'évolution</div>`;
   return `<div class="evo-note">Évolue en ${escapeHtml(evo.name)}</div>`;
 }
 
