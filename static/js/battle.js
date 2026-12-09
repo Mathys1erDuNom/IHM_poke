@@ -192,6 +192,8 @@ function renderWaveOverview() {
     window.requestAnimationFrame(() => waveOverview.classList.add("is-wave-change"));
   } else if (battleState.status === "wave_complete") {
     byId("wave-announcement").textContent = `Vague ${wave} remportée !`;
+  } else if (battleState.status === "won") {
+    byId("wave-announcement").textContent = "Toutes les vagues sont terminées ! Bravo !";
   } else if (!byId("wave-announcement").textContent) {
     byId("wave-announcement").textContent = "Continue jusqu’à la prochaine vague.";
   }

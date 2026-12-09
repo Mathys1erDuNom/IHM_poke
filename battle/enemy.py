@@ -20,6 +20,9 @@ class EnemyGenerator:
             tiers[-1],
         )
 
+    def final_wave(self):
+        return self.config["wave_tiers"][-1]["waves"][1]
+
     def wave_info(self, wave):
         wave = max(1, int(wave))
         tier = self._tier_for_wave(wave)

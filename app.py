@@ -649,8 +649,12 @@ def play_battle_turn(battle_id):
                         "text": f"Palier {tier['name']} passé : +{tier['reward_crocodollars']} Croco Dollars et +{tier['reward_xp']} XP pour ton équipe !",
                         "kind": "system",
                     })
-                enemy_team = BATTLE_ENEMIES.random_wave_team(state["wave"] + 1)
-                BATTLE_ENGINE.advance_wave(state, enemy_team)
+                if state["wave"] >= BATTLE_ENEMIES.final_wave():
+                    state["status"] = "won"
+                    state.setdefault("log", []).append({"text": "Tu as terminé toutes les vagues ! Bravo !", "kind": "result"})
+                else:
+                    enemy_team = BATTLE_ENEMIES.random_wave_team(state["wave"] + 1)
+                    BATTLE_ENGINE.advance_wave(state, enemy_team)
             if state.get("mode") == "waves":
                 state["wave_tier"] = BATTLE_ENEMIES.wave_info(state["wave"])
             if state.get("status") == "won" and state.get("badge_id") and not state.get("badge_awarded"):

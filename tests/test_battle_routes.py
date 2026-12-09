@@ -258,6 +258,16 @@ class BattleRouteTests(unittest.TestCase):
         self.assertEqual(final["current_xp"], 5)
         self.assertIn("évolue", message)
 
+    def test_winning_the_final_wave_finishes_waves_mode(self):
+        created = self.client.post("/api/battles", json={"mode": "waves", "pokemon_names": ["Pikachu"]})
+        self.assertEqual(created.status_code, 200, created.json)
+        battle_id = created.json["battle_id"]
+        self.database.battles[battle_id]["wave"] = self.site.BATTLE_ENEMIES.final_wave()
+        won = self._win_battle(battle_id)
+        self.assertEqual(won.json["status"], "won")
+        self.assertEqual(won.json["wave"], self.site.BATTLE_ENEMIES.final_wave())
+        self.assertTrue(any("terminé toutes les vagues" in entry["text"] for entry in won.json["log"]))
+
     def test_predefined_trainer_victory_awards_badge_once(self):
         bulbasaur = self.site.BATTLE_DATA.pokemon_by_id["bulbizarre"]
         bulbasaur_ivs = {stat: 10 for stat in bulbasaur["base_stats"]}
