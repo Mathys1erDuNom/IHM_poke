@@ -278,6 +278,13 @@ class BattleEngineTests(unittest.TestCase):
         self.assertTrue(all(min(pokemon["ivs"].values()) >= 20 for pokemon in late))
         self.assertTrue(all(max(pokemon["ivs"].values()) <= 31 for pokemon in late))
 
+    def test_wave_team_shiny_roll_uses_shiny_variant_with_plain_name(self):
+        always = EnemyGenerator(self.data, rng=FixedRandom(0.0)).random_wave_team(1)
+        never = EnemyGenerator(self.data, rng=FixedRandom(0.99)).random_wave_team(1)
+        self.assertTrue(all(pokemon["shiny"] for pokemon in always))
+        self.assertTrue(all(not pokemon["name"].lower().endswith("_shiny") for pokemon in always))
+        self.assertFalse(any(pokemon["shiny"] for pokemon in never))
+
     def test_predefined_team_calculates_stats_from_member_ivs(self):
         team_definition = self.data.teams[0]
         member = team_definition["pokemon"][0]

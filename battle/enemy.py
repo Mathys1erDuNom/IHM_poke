@@ -32,17 +32,19 @@ class EnemyGenerator:
             "capped": wave > end,
         }
 
-    def _generate(self, pool, team_size, iv_min, iv_max):
+    def _generate(self, pool, team_size, iv_min, iv_max, shiny_odds=None):
         team_size = max(1, min(int(team_size), len(pool)))
         selected = self.rng.sample(pool, team_size)
-        return [
-            self.data.enemy_battler(
-                pokemon,
-                iv_min,
-                iv_max,
-            )
-            for pokemon in selected
-        ]
+        battlers = []
+        for pokemon in selected:
+            shiny = None
+            if shiny_odds and self.rng.random() < 1 / shiny_odds:
+                shiny = self.data.pokemon_by_id.get(self.data_name_id(pokemon["name"] + "_shiny"))
+            battler = self.data.enemy_battler(shiny or pokemon, iv_min, iv_max)
+            if shiny:
+                battler["name"] = pokemon["name"]  # garde le nom sans le suffixe _shiny
+            battlers.append(battler)
+        return battlers
 
     def random_team(self, team_size, difficulty="team"):
         if not self.normal_pokemon:
@@ -77,6 +79,7 @@ class EnemyGenerator:
             team_size,
             iv_min,
             progression["maximum"],
+            shiny_odds=self.config["wave_shiny_odds"],
         )
 
     def random_wave_team(self, wave):
