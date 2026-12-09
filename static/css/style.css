@@ -1232,6 +1232,7 @@ body {
 .battle-status[data-status="paralysis"] { background: #a67c00; }
 .battle-status[data-status="sleep"] { background: #5c677d; }
 .battle-status[data-status="freeze"] { background: #1c7ed6; }
+.battle-status[data-status="shiny"] { background: #e8a317; }
 
 .battle-types {
   display: flex;

@@ -212,6 +212,7 @@ function renderBattle() {
   renderWaveOverview();
   if (player) renderSide("player", player);
   if (enemy) renderSide("enemy", enemy);
+  byId("enemy-shiny").hidden = !enemy?.shiny;
   renderMoves();
   renderItems();
   renderParty();
