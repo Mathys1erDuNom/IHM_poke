@@ -9,6 +9,7 @@ class FakeDatabase:
         self.captures = []
         self.badges = set()
         self.balances = {}
+        self.quiz_days = set()
 
     def connect(self, *args, **kwargs):
         return FakeConnection(self)
@@ -75,6 +76,11 @@ class FakeCursor:
             if badge not in self.database.badges:
                 self.database.badges.add(badge)
                 self.row = {"badge_id": params[1]}
+        elif compact.startswith("insert into quiz_daily_uses"):
+            key = (params[0], str(params[1]))
+            if key not in self.database.quiz_days:
+                self.database.quiz_days.add(key)
+                self.row = {"play_date": params[1]}
         elif compact.startswith("insert into argent"):
             user_id, reward = params
             self.database.balances[user_id] = self.database.balances.get(user_id, 0) + reward
@@ -114,6 +120,7 @@ class BattleRouteTests(unittest.TestCase):
         self.database.battles.clear()
         self.database.badges.clear()
         self.database.balances.clear()
+        self.database.quiz_days.clear()
         self.database.captures = [{
             "name": "Pikachu",
             "ivs": {"hp": 20, "attack": 20, "defense": 20, "special_attack": 20, "special_defense": 20, "speed": 20},
@@ -267,6 +274,15 @@ class BattleRouteTests(unittest.TestCase):
         self.assertEqual(won.json["status"], "won")
         self.assertEqual(won.json["wave"], self.site.BATTLE_ENEMIES.final_wave())
         self.assertTrue(any("terminé toutes les vagues" in entry["text"] for entry in won.json["log"]))
+
+    def test_quiz_question_is_limited_to_one_per_day(self):
+        first = self.client.get("/quiz")
+        self.assertEqual(first.status_code, 200)
+        self.assertIn("quiz-option".encode(), first.data)
+        second = self.client.get("/quiz")
+        self.assertEqual(second.status_code, 200)
+        self.assertIn("Tu as déjà joué aujourd'hui".encode("utf-8"), second.data)
+        self.assertNotIn("quiz-option".encode(), second.data)
 
     def test_predefined_trainer_victory_awards_badge_once(self):
         bulbasaur = self.site.BATTLE_DATA.pokemon_by_id["bulbizarre"]

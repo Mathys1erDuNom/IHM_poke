@@ -26,6 +26,13 @@
     <div class="screen">
       <div class="screen-topline"><span>Une bonne réponse te fait gagner un Pokémon</span></div>
       <div class="screen-body">
+        {% if locked %}
+        <main class="quiz-content">
+          <h2 class="quiz-question">Tu as déjà joué aujourd'hui.</h2>
+          <p class="quiz-feedback">Reviens à minuit (heure de Paris) pour une nouvelle question. Prochain quiz : {{ reset_at }}.</p>
+          <a href="{{ url_for('compte') }}" class="back-button">Retour</a>
+        </main>
+        {% else %}
         <main class="quiz-content" id="quiz-app"
               data-endpoint="{{ url_for('quiz_answer') }}"
               data-challenge-id="{{ challenge_id }}">
@@ -44,6 +51,7 @@
             <a href="{{ url_for('mes_pokemons') }}" class="back-button">Voir ma collection</a>
           </section>
         </main>
+        {% endif %}
       </div>
     </div>
   </div>

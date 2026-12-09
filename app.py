@@ -3,7 +3,8 @@ import hmac
 import json
 import secrets
 from contextlib import contextmanager
-from datetime import timedelta
+from datetime import datetime, time, timedelta
+from zoneinfo import ZoneInfo
 from urllib.parse import urlencode
 
 import psycopg2
@@ -100,6 +101,13 @@ def ensure_table_exists():
             CREATE TABLE IF NOT EXISTS argent (
                 user_id TEXT PRIMARY KEY,
                 balance INTEGER DEFAULT 0
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS quiz_daily_uses (
+                user_id TEXT NOT NULL,
+                play_date DATE NOT NULL,
+                PRIMARY KEY (user_id, play_date)
             );
         """)
         cur.execute("""
@@ -228,6 +236,28 @@ def load_quiz_questions():
     if not isinstance(questions, list) or not questions:
         raise ValueError("Le fichier du quiz doit contenir au moins une question.")
     return questions
+
+
+QUIZ_TIMEZONE = ZoneInfo("Europe/Paris")
+
+
+def quiz_next_reset():
+    """Prochain minuit, heure de Paris : le quiz se remet à zéro à ce moment-là."""
+    tomorrow = datetime.now(QUIZ_TIMEZONE).date() + timedelta(days=1)
+    return datetime.combine(tomorrow, time.min, tzinfo=QUIZ_TIMEZONE)
+
+
+def claim_quiz_today(user_id):
+    """Réserve la question du jour ; False si l'utilisateur l'a déjà eue aujourd'hui (heure de Paris)."""
+    today = datetime.now(QUIZ_TIMEZONE).date()
+    with get_cursor() as cur:
+        cur.execute("""
+            INSERT INTO quiz_daily_uses (user_id, play_date)
+            VALUES (%s, %s)
+            ON CONFLICT DO NOTHING
+            RETURNING play_date
+        """, (user_id, today))
+        return cur.fetchone() is not None
 
 
 def choose_quiz_question():
@@ -738,6 +768,13 @@ def quiz():
     if not discord_user:
         return redirect(url_for("connexion"))
 
+    if not claim_quiz_today(discord_user["id"]):
+        return render_template(
+            "quiz.html",
+            discord_user=discord_user,
+            locked=True,
+            reset_at=quiz_next_reset().strftime("%H:%M"),
+        )
     quiz_question = choose_quiz_question()
     random_reward = choose_random_pokemon_reward()
     challenge_id = secrets.token_urlsafe(24)
