@@ -123,11 +123,16 @@
     "team_mode": {"iv_min": 0, "iv_max": 31},
     "wave_iv_progression": {"every_waves": 5, "minimum_gain": 5, "minimum_start": 0, "maximum": 31},
     "wave_tiers": [
-      {"name": "Débutant", "waves": [1, 10], "base_stat_min": 180, "base_stat_max": 395},
-      {"name": "Intermédiaire", "waves": [11, 20], "base_stat_min": 300, "base_stat_max": 465},
-      {"name": "Confirmé", "waves": [21, 30], "base_stat_min": 395, "base_stat_max": 510},
-      {"name": "Expert", "waves": [31, 40], "base_stat_min": 465, "base_stat_max": 600},
-      {"name": "Maître", "waves": [41, 50], "base_stat_min": 500, "base_stat_max": 720}
+      {"name": "Débutant I", "waves": [1, 5], "base_stat_min": 180, "base_stat_max": 395},
+      {"name": "Débutant II", "waves": [6, 10], "base_stat_min": 180, "base_stat_max": 395},
+      {"name": "Intermédiaire I", "waves": [11, 15], "base_stat_min": 300, "base_stat_max": 465},
+      {"name": "Intermédiaire II", "waves": [16, 20], "base_stat_min": 300, "base_stat_max": 465},
+      {"name": "Confirmé I", "waves": [21, 25], "base_stat_min": 395, "base_stat_max": 510},
+      {"name": "Confirmé II", "waves": [26, 30], "base_stat_min": 395, "base_stat_max": 510},
+      {"name": "Expert I", "waves": [31, 35], "base_stat_min": 465, "base_stat_max": 600},
+      {"name": "Expert II", "waves": [36, 40], "base_stat_min": 465, "base_stat_max": 600},
+      {"name": "Maître I", "waves": [41, 45], "base_stat_min": 500, "base_stat_max": 720},
+      {"name": "Maître II", "waves": [46, 50], "base_stat_min": 500, "base_stat_max": 720}
     ],
     "wave_team_sizes": [3, 4, 5, 6, 6],
     "default_team_size": 3
