@@ -482,6 +482,16 @@ def normalize_evolution_data(value):
     return {"name": "pas evo", "file": "pas evo"}
 
 
+
+def evo_for_record(record):
+    """Évolution d'une capture ; les anciennes captures peuvent avoir « pas evo » alors que l'espèce évolue."""
+    evo = normalize_evolution_data(record.get("evo"))
+    if evo.get("name") in ("pas evo", "", None):
+        species = BATTLE_DATA.find_owned_species(record)
+        if species:
+            evo = normalize_evolution_data(species.get("evo"))
+    return evo
+
 def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
     cur.execute("""
         SELECT name, current_xp, xp_evo, ivs, stats, image, type, attacks, evo
@@ -501,7 +511,7 @@ def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
     current_xp = old_xp + xp_gain
     current_ivs = owned.get("ivs") or {}
     current_stats = owned.get("stats") or {}
-    next_evolution = normalize_evolution_data(owned.get("evo"))
+    next_evolution = evo_for_record(owned)
     evolution_name = next_evolution.get("name")
     owned_xp_evo = int(owned.get("xp_evo", -1) or -1)
     target_species = None
@@ -977,6 +987,8 @@ def list_collections():
             ORDER BY user_id, captured_at DESC, name ASC
         """)
         rows = cur.fetchall()
+    for row in rows:
+        row["evo"] = evo_for_record(row)
 
     grouped = {}
     for row in rows:
@@ -1021,6 +1033,8 @@ def list_pokemons(user_id):
             ORDER BY captured_at DESC, name ASC
         """, (str(user_id),))
         rows = cur.fetchall()
+    for row in rows:
+        row["evo"] = evo_for_record(row)
     return jsonify(rows)
 
 
@@ -1038,6 +1052,8 @@ def list_my_pokemons():
             ORDER BY captured_at DESC, name ASC
         """, (discord_user["id"],))
         rows = cur.fetchall()
+    for row in rows:
+        row["evo"] = evo_for_record(row)
     return jsonify(rows)
 
 
@@ -1055,6 +1071,8 @@ def search_pokemon():
             ORDER BY name ASC
         """, (f"%{query}%",))
         rows = cur.fetchall()
+    for row in rows:
+        row["evo"] = evo_for_record(row)
     return jsonify(rows)
 
 
