@@ -124,16 +124,16 @@
     "wave_iv_progression": {"every_waves": 5, "minimum_gain": 5, "minimum_start": 0, "maximum": 31},
     "wave_shiny_odds": 1,
     "wave_tiers": [
-      {"name": "Débutant I", "waves": [1, 5], "team_size": 2, "base_stat_min": 180, "base_stat_max": 250},
-      {"name": "Débutant II", "waves": [6, 10], "team_size": 2, "base_stat_min": 250, "base_stat_max": 300},
-      {"name": "Intermédiaire I", "waves": [11, 15], "team_size": 3, "base_stat_min": 300, "base_stat_max": 350},
-      {"name": "Intermédiaire II", "waves": [16, 20], "team_size": 3, "base_stat_min": 350, "base_stat_max": 400},
-      {"name": "Confirmé I", "waves": [21, 25], "team_size": 4, "base_stat_min": 400, "base_stat_max": 450},
-      {"name": "Confirmé II", "waves": [26, 30], "team_size": 4, "base_stat_min": 450, "base_stat_max": 500},
-      {"name": "Expert I", "waves": [31, 35], "team_size": 5, "base_stat_min": 500, "base_stat_max": 560},
-      {"name": "Expert II", "waves": [36, 40], "team_size": 5, "base_stat_min": 560, "base_stat_max": 660},
-      {"name": "Maître I", "waves": [41, 45], "team_size": 6, "base_stat_min": 660, "base_stat_max": 700},
-      {"name": "Maître II", "waves": [46, 50], "team_size": 6, "base_stat_min": 660, "base_stat_max": 720}
+      {"name": "Débutant I", "waves": [1, 5], "team_size": 2, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 180, "base_stat_max": 250},
+      {"name": "Débutant II", "waves": [6, 10], "team_size": 2, "reward_crocodollars": 20, "reward_xp": 1000, "base_stat_min": 250, "base_stat_max": 300},
+      {"name": "Intermédiaire I", "waves": [11, 15], "team_size": 3, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 300, "base_stat_max": 350},
+      {"name": "Intermédiaire II", "waves": [16, 20], "team_size": 3, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 350, "base_stat_max": 400},
+      {"name": "Confirmé I", "waves": [21, 25], "team_size": 4, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 400, "base_stat_max": 450},
+      {"name": "Confirmé II", "waves": [26, 30], "team_size": 4, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 450, "base_stat_max": 500},
+      {"name": "Expert I", "waves": [31, 35], "team_size": 5, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 500, "base_stat_max": 560},
+      {"name": "Expert II", "waves": [36, 40], "team_size": 5, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 560, "base_stat_max": 660},
+      {"name": "Maître I", "waves": [41, 45], "team_size": 6, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 660, "base_stat_max": 700},
+      {"name": "Maître II", "waves": [46, 50], "team_size": 6, "reward_crocodollars": 20, "reward_xp": 20, "base_stat_min": 660, "base_stat_max": 720}
     ],
     "default_team_size": 3
   }

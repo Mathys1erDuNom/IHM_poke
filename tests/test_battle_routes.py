@@ -210,7 +210,7 @@ class BattleRouteTests(unittest.TestCase):
 
         self.assertEqual(state["wave"], 2)
         self.assertEqual(state["status"], "ongoing")
-        self.assertNotIn("trainer-1", self.database.balances)
+        self.assertNotIn("trainer-1", self.database.balances)  # récompense seulement en fin de palier
         self.assertTrue(any("Vague 1 remportée" in entry["text"] for entry in state["log"]))
 
     def _win_battle(self, battle_id):

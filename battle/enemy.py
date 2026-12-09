@@ -30,6 +30,8 @@ class EnemyGenerator:
             "end": end,
             "wave": wave,
             "capped": wave > end,
+            "reward_crocodollars": tier.get("reward_crocodollars", 0),
+            "reward_xp": tier.get("reward_xp", 0),
         }
 
     def _generate(self, pool, team_size, iv_min, iv_max, shiny_odds=None):

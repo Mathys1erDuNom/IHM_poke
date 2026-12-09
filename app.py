@@ -482,7 +482,7 @@ def normalize_evolution_data(value):
     return {"name": "pas evo", "file": "pas evo"}
 
 
-def award_trainer_xp(cur, user_id, pokemon_name):
+def award_trainer_xp(cur, user_id, pokemon_name, xp_gain=20):
     cur.execute("""
         SELECT name, current_xp, xp_evo, ivs, stats, image, type, attacks, evo
         FROM new_captures
@@ -498,7 +498,7 @@ def award_trainer_xp(cur, user_id, pokemon_name):
         return None
 
     old_xp = int(owned.get("current_xp", 0) or 0)
-    current_xp = old_xp + 20 #gain de 20 d'xp
+    current_xp = old_xp + xp_gain
     current_ivs = owned.get("ivs") or {}
     current_stats = owned.get("stats") or {}
     next_evolution = normalize_evolution_data(owned.get("evo"))
@@ -582,7 +582,7 @@ def award_trainer_xp(cur, user_id, pokemon_name):
         return f"{owned['name']} évolue en {target_species['name']} !"
     if max_bonus:
         return f"{new_name} atteint son maximum et gagne +4 IV !"
-    return f"{new_name} gagne 20 XP et renforce ses IV."
+    return f"{new_name} gagne {xp_gain} XP et renforce ses IV."
 
 
 @app.route("/api/battles/<battle_id>/turn", methods=["POST"])
@@ -619,6 +619,24 @@ def play_battle_turn(battle_id):
         try:
             BATTLE_ENGINE.play_turn(state, action)
             if state.get("mode") == "waves" and state.get("status") == "wave_complete":
+                tier = BATTLE_ENEMIES.wave_info(state["wave"])
+                if state["wave"] == tier["end"]:
+                    if tier["reward_crocodollars"]:
+                        cur.execute("""
+                            INSERT INTO argent (user_id, balance)
+                            VALUES (%s, %s)
+                            ON CONFLICT (user_id)
+                            DO UPDATE SET balance = argent.balance + EXCLUDED.balance
+                        """, (discord_user["id"], tier["reward_crocodollars"]))
+                    if tier["reward_xp"]:
+                        for pokemon in state["player_team"]:
+                            xp_message = award_trainer_xp(cur, discord_user["id"], pokemon["name"], tier["reward_xp"])
+                            if xp_message:
+                                state.setdefault("log", []).append({"text": xp_message, "kind": "system"})
+                    state.setdefault("log", []).append({
+                        "text": f"Palier {tier['name']} passé : +{tier['reward_crocodollars']} Croco Dollars et +{tier['reward_xp']} XP pour ton équipe !",
+                        "kind": "system",
+                    })
                 enemy_team = BATTLE_ENEMIES.random_wave_team(state["wave"] + 1)
                 BATTLE_ENGINE.advance_wave(state, enemy_team)
             if state.get("mode") == "waves":
