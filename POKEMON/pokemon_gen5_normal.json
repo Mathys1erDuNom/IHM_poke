@@ -13,7 +13,7 @@
             "Psyko"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 100,
             "defense": 100,
             "special_attack": 100,
@@ -39,7 +39,7 @@
             "Fouet Lianes"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 45,
             "defense": 55,
             "special_attack": 45,
@@ -65,7 +65,7 @@
             "Etreinte"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 60,
             "defense": 75,
             "special_attack": 60,
@@ -92,7 +92,7 @@
             "Tempete Verte"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 75,
             "defense": 95,
             "special_attack": 75,
@@ -118,7 +118,7 @@
             "Plaquage"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 63,
             "defense": 45,
             "special_attack": 45,
@@ -145,7 +145,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 90,
+            "hp": 140,
             "attack": 93,
             "defense": 55,
             "special_attack": 70,
@@ -173,7 +173,7 @@
             "Lance-Flammes"
         ],
         "stats": {
-            "hp": 110,
+            "hp": 160,
             "attack": 123,
             "defense": 65,
             "special_attack": 100,
@@ -199,7 +199,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 55,
             "defense": 45,
             "special_attack": 63,
@@ -225,7 +225,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 75,
             "defense": 60,
             "special_attack": 83,
@@ -252,7 +252,7 @@
             "Surf"
         ],
         "stats": {
-            "hp": 95,
+            "hp": 145,
             "attack": 100,
             "defense": 85,
             "special_attack": 108,
@@ -277,7 +277,7 @@
             "Souplesse"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 55,
             "defense": 39,
             "special_attack": 35,
@@ -302,7 +302,7 @@
             "Souplesse"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 85,
             "defense": 69,
             "special_attack": 60,
@@ -328,7 +328,7 @@
             "Belier"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 60,
             "defense": 45,
             "special_attack": 25,
@@ -353,7 +353,7 @@
             "Belier"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 80,
             "defense": 65,
             "special_attack": 35,
@@ -378,7 +378,7 @@
             "Belier"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 110,
             "defense": 90,
             "special_attack": 45,
@@ -404,7 +404,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 41,
+            "hp": 91,
             "attack": 50,
             "defense": 37,
             "special_attack": 50,
@@ -430,7 +430,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 64,
+            "hp": 114,
             "attack": 88,
             "defense": 50,
             "special_attack": 88,
@@ -456,7 +456,7 @@
             "Fouet Lianes"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 53,
             "defense": 48,
             "special_attack": 53,
@@ -482,7 +482,7 @@
             "Fouet Lianes"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 98,
             "defense": 63,
             "special_attack": 98,
@@ -508,7 +508,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 53,
             "defense": 48,
             "special_attack": 53,
@@ -534,7 +534,7 @@
             "Griffe"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 98,
             "defense": 63,
             "special_attack": 98,
@@ -561,7 +561,7 @@
             "Pistolet à O"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 53,
             "defense": 48,
             "special_attack": 53,
@@ -587,7 +587,7 @@
             "Pistolet à O"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 98,
             "defense": 63,
             "special_attack": 98,
@@ -613,7 +613,7 @@
   
         ],
         "stats": {
-            "hp": 76,
+            "hp": 126,
             "attack": 25,
             "defense": 45,
             "special_attack": 67,
@@ -637,7 +637,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 116,
+            "hp": 166,
             "attack": 55,
             "defense": 85,
             "special_attack": 107,
@@ -664,7 +664,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 55,
             "defense": 50,
             "special_attack": 36,
@@ -691,7 +691,7 @@
             "Cru-Ailes"
         ],
         "stats": {
-            "hp": 62,
+            "hp": 112,
             "attack": 77,
             "defense": 62,
             "special_attack": 50,
@@ -718,7 +718,7 @@
             "Cru-Ailes"
         ],
         "stats": {
-            "hp": 80,
+            "hp": 130,
             "attack": 115,
             "defense": 80,
             "special_attack": 65,
@@ -744,7 +744,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 60,
             "defense": 32,
             "special_attack": 50,
@@ -770,7 +770,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 100,
             "defense": 63,
             "special_attack": 80,
@@ -797,7 +797,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 75,
             "defense": 85,
             "special_attack": 25,
@@ -823,7 +823,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 105,
             "defense": 105,
             "special_attack": 50,
@@ -849,7 +849,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 135,
             "defense": 130,
             "special_attack": 60,
@@ -876,7 +876,7 @@
             
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 45,
             "defense": 43,
             "special_attack": 55,
@@ -902,7 +902,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 67,
+            "hp": 117,
             "attack": 57,
             "defense": 55,
             "special_attack": 77,
@@ -928,7 +928,7 @@
             "Seisme"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 85,
             "defense": 40,
             "special_attack": 30,
@@ -956,7 +956,7 @@
             "Griffe Acier"
         ],
         "stats": {
-            "hp": 110,
+            "hp": 160,
             "attack": 135,
             "defense": 60,
             "special_attack": 50,
@@ -982,7 +982,7 @@
             "Ultimapoing"
         ],
         "stats": {
-            "hp": 103,
+            "hp": 153,
             "attack": 60,
             "defense": 86,
             "special_attack": 60,
@@ -1008,7 +1008,7 @@
             "Ultimapoing"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 80,
             "defense": 55,
             "special_attack": 25,
@@ -1034,7 +1034,7 @@
             "Poing Feu"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 105,
             "defense": 85,
             "special_attack": 40,
@@ -1060,7 +1060,7 @@
             "Poing Feu"
         ],
         "stats": {
-            "hp": 105,
+            "hp": 155,
             "attack": 140,
             "defense": 95,
             "special_attack": 55,
@@ -1086,7 +1086,7 @@
   
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 50,
             "defense": 40,
             "special_attack": 50,
@@ -1113,7 +1113,7 @@
             "Seisme"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 65,
             "defense": 55,
             "special_attack": 65,
@@ -1141,7 +1141,7 @@
             "Ultimawashi"
         ],
         "stats": {
-            "hp": 105,
+            "hp": 155,
             "attack": 95,
             "defense": 75,
             "special_attack": 85,
@@ -1167,7 +1167,7 @@
             "Poing Glace"
         ],
         "stats": {
-            "hp": 120,
+            "hp": 170,
             "attack": 100,
             "defense": 85,
             "special_attack": 30,
@@ -1193,7 +1193,7 @@
             "Poing Feu"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 125,
             "defense": 75,
             "special_attack": 30,
@@ -1220,7 +1220,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 53,
             "defense": 70,
             "special_attack": 40,
@@ -1247,7 +1247,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 63,
             "defense": 90,
             "special_attack": 50,
@@ -1275,7 +1275,7 @@
             "Tempete Verte"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 103,
             "defense": 80,
             "special_attack": 70,
@@ -1303,7 +1303,7 @@
             "Direct Toxik"
         ],
         "stats": {
-            "hp": 30,
+            "hp": 80,
             "attack": 45,
             "defense": 59,
             "special_attack": 30,
@@ -1331,7 +1331,7 @@
             "Direct Toxik"
         ],
         "stats": {
-            "hp": 40,
+            "hp": 90,
             "attack": 55,
             "defense": 99,
             "special_attack": 40,
@@ -1359,7 +1359,7 @@
             "Direct Toxik"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 100,
             "defense": 89,
             "special_attack": 55,
@@ -1386,7 +1386,7 @@
             "Marelle"
         ],
         "stats": {
-            "hp": 40,
+            "hp": 90,
             "attack": 27,
             "defense": 60,
             "special_attack": 37,
@@ -1413,7 +1413,7 @@
             "Marelle"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 67,
             "defense": 85,
             "special_attack": 77,
@@ -1438,7 +1438,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 35,
             "defense": 50,
             "special_attack": 70,
@@ -1463,7 +1463,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 60,
             "defense": 75,
             "special_attack": 110,
@@ -1490,7 +1490,7 @@
             "Pistolet à O"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 92,
             "defense": 65,
             "special_attack": 80,
@@ -1517,7 +1517,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 72,
             "defense": 35,
             "special_attack": 35,
@@ -1544,7 +1544,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 82,
             "defense": 45,
             "special_attack": 45,
@@ -1572,7 +1572,7 @@
             "Morsure"
         ],
         "stats": {
-            "hp": 95,
+            "hp": 145,
             "attack": 117,
             "defense": 80,
             "special_attack": 65,
@@ -1598,7 +1598,7 @@
             "Ultimawashi"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 90,
             "defense": 45,
             "special_attack": 15,
@@ -1624,7 +1624,7 @@
             "Ultimawashi"
         ],
         "stats": {
-            "hp": 105,
+            "hp": 155,
             "attack": 140,
             "defense": 55,
             "special_attack": 30,
@@ -1650,7 +1650,7 @@
           
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 86,
             "defense": 67,
             "special_attack": 106,
@@ -1679,7 +1679,7 @@
          
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 65,
             "defense": 85,
             "special_attack": 35,
@@ -1706,7 +1706,7 @@
             "Eboulement"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 105,
             "defense": 125,
             "special_attack": 65,
@@ -1734,7 +1734,7 @@
             "Vibrobscur"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 75,
             "defense": 70,
             "special_attack": 35,
@@ -1762,7 +1762,7 @@
             "Vibrobscur"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 90,
             "defense": 115,
             "special_attack": 45,
@@ -1789,7 +1789,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 72,
+            "hp": 122,
             "attack": 58,
             "defense": 80,
             "special_attack": 103,
@@ -1815,7 +1815,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 38,
+            "hp": 88,
             "attack": 30,
             "defense": 85,
             "special_attack": 55,
@@ -1840,7 +1840,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 58,
+            "hp": 108,
             "attack": 50,
             "defense": 145,
             "special_attack": 95,
@@ -1866,7 +1866,7 @@
             "Eboulement"
         ],
         "stats": {
-            "hp": 54,
+            "hp": 104,
             "attack": 78,
             "defense": 103,
             "special_attack": 53,
@@ -1892,7 +1892,7 @@
             "Eboulement"
         ],
         "stats": {
-            "hp": 74,
+            "hp": 124,
             "attack": 108,
             "defense": 133,
             "special_attack": 83,
@@ -1919,7 +1919,7 @@
             "Eboulement"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 112,
             "defense": 45,
             "special_attack": 74,
@@ -1946,7 +1946,7 @@
             "Eboulement"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 140,
             "defense": 65,
             "special_attack": 112,
@@ -1971,7 +1971,7 @@
             "Bomb-Beurk"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 50,
             "defense": 62,
             "special_attack": 40,
@@ -1996,7 +1996,7 @@
             "Bomb-Beurk"
         ],
         "stats": {
-            "hp": 80,
+            "hp": 130,
             "attack": 95,
             "defense": 82,
             "special_attack": 60,
@@ -2022,7 +2022,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 40,
+            "hp": 90,
             "attack": 65,
             "defense": 40,
             "special_attack": 80,
@@ -2048,7 +2048,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 105,
             "defense": 60,
             "special_attack": 120,
@@ -2074,7 +2074,7 @@
             "Souplesse"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 50,
             "defense": 40,
             "special_attack": 40,
@@ -2100,7 +2100,7 @@
             "Belier"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 95,
             "defense": 60,
             "special_attack": 65,
@@ -2126,7 +2126,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 30,
             "defense": 50,
             "special_attack": 55,
@@ -2152,7 +2152,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 45,
             "defense": 70,
             "special_attack": 75,
@@ -2178,7 +2178,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 55,
             "defense": 95,
             "special_attack": 95,
@@ -2203,7 +2203,7 @@
          
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 30,
             "defense": 40,
             "special_attack": 105,
@@ -2227,7 +2227,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 40,
             "defense": 50,
             "special_attack": 125,
@@ -2251,7 +2251,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 110,
+            "hp": 160,
             "attack": 65,
             "defense": 75,
             "special_attack": 125,
@@ -2278,7 +2278,7 @@
             "Pistolet à O"
         ],
         "stats": {
-            "hp": 62,
+            "hp": 112,
             "attack": 44,
             "defense": 50,
             "special_attack": 44,
@@ -2305,7 +2305,7 @@
             "Pistolet à O"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 87,
             "defense": 63,
             "special_attack": 87,
@@ -2330,7 +2330,7 @@
             "Laser Glace"
         ],
         "stats": {
-            "hp": 36,
+            "hp": 86,
             "attack": 50,
             "defense": 50,
             "special_attack": 65,
@@ -2355,7 +2355,7 @@
             "Laser Glace"
         ],
         "stats": {
-            "hp": 51,
+            "hp": 101,
             "attack": 65,
             "defense": 65,
             "special_attack": 80,
@@ -2380,7 +2380,7 @@
             "Laser Glace"
         ],
         "stats": {
-            "hp": 71,
+            "hp": 121,
             "attack": 95,
             "defense": 85,
             "special_attack": 110,
@@ -2407,7 +2407,7 @@
            
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 60,
             "defense": 50,
             "special_attack": 40,
@@ -2434,7 +2434,7 @@
             "Canon Graine"
         ],
         "stats": {
-            "hp": 80,
+            "hp": 130,
             "attack": 100,
             "defense": 70,
             "special_attack": 60,
@@ -2461,7 +2461,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 75,
             "defense": 60,
             "special_attack": 75,
@@ -2487,7 +2487,7 @@
             "Pique"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 75,
             "defense": 45,
             "special_attack": 40,
@@ -2514,7 +2514,7 @@
             "Luminocanon"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 135,
             "defense": 105,
             "special_attack": 60,
@@ -2541,7 +2541,7 @@
             "Bomb-Beurk"
         ],
         "stats": {
-            "hp": 69,
+            "hp": 119,
             "attack": 55,
             "defense": 45,
             "special_attack": 55,
@@ -2567,7 +2567,7 @@
             "Bomb-Beurk"
         ],
         "stats": {
-            "hp": 114,
+            "hp": 164,
             "attack": 85,
             "defense": 70,
             "special_attack": 85,
@@ -2594,7 +2594,7 @@
             "Surf"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 40,
             "defense": 50,
             "special_attack": 65,
@@ -2622,7 +2622,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 60,
             "defense": 70,
             "special_attack": 85,
@@ -2647,7 +2647,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 165,
+            "hp": 215,
             "attack": 75,
             "defense": 80,
             "special_attack": 40,
@@ -2674,7 +2674,7 @@
            
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 47,
             "defense": 50,
             "special_attack": 57,
@@ -2701,7 +2701,7 @@
             
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 77,
             "defense": 60,
             "special_attack": 97,
@@ -2727,7 +2727,7 @@
             "Fouet Lianes"
         ],
         "stats": {
-            "hp": 44,
+            "hp": 94,
             "attack": 50,
             "defense": 91,
             "special_attack": 24,
@@ -2754,7 +2754,7 @@
             "Ultralaser"
         ],
         "stats": {
-            "hp": 74,
+            "hp": 124,
             "attack": 94,
             "defense": 131,
             "special_attack": 54,
@@ -2780,7 +2780,7 @@
             "Ultralaser"
         ],
         "stats": {
-            "hp": 40,
+            "hp": 90,
             "attack": 55,
             "defense": 70,
             "special_attack": 45,
@@ -2806,7 +2806,7 @@
             "Ultralaser"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 80,
             "defense": 95,
             "special_attack": 70,
@@ -2832,7 +2832,7 @@
             "Ultralaser"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 100,
             "defense": 115,
             "special_attack": 70,
@@ -2857,7 +2857,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 35,
+            "hp": 85,
             "attack": 55,
             "defense": 40,
             "special_attack": 45,
@@ -2882,7 +2882,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 85,
             "defense": 70,
             "special_attack": 75,
@@ -2907,7 +2907,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 115,
             "defense": 80,
             "special_attack": 105,
@@ -2932,7 +2932,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 55,
             "defense": 55,
             "special_attack": 85,
@@ -2957,7 +2957,7 @@
             "Rafale Psy"
         ],
         "stats": {
-            "hp": 75,
+            "hp": 125,
             "attack": 75,
             "defense": 75,
             "special_attack": 125,
@@ -2984,7 +2984,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 30,
             "defense": 55,
             "special_attack": 65,
@@ -3011,7 +3011,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 40,
             "defense": 60,
             "special_attack": 95,
@@ -3038,7 +3038,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 60,
+            "hp": 110,
             "attack": 55,
             "defense": 90,
             "special_attack": 145,
@@ -3064,7 +3064,7 @@
             "Coupe-Vent"
         ],
         "stats": {
-            "hp": 46,
+            "hp": 96,
             "attack": 87,
             "defense": 60,
             "special_attack": 30,
@@ -3090,7 +3090,7 @@
             "Coupe-Vent"
         ],
         "stats": {
-            "hp": 66,
+            "hp": 116,
             "attack": 117,
             "defense": 70,
             "special_attack": 40,
@@ -3116,7 +3116,7 @@
             "Coupe-Vent"
         ],
         "stats": {
-            "hp": 76,
+            "hp": 126,
             "attack": 147,
             "defense": 90,
             "special_attack": 60,
@@ -3142,7 +3142,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 70,
             "defense": 40,
             "special_attack": 60,
@@ -3168,7 +3168,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 95,
+            "hp": 145,
             "attack": 130,
             "defense": 80,
             "special_attack": 70,
@@ -3194,7 +3194,7 @@
             "Laser Glace"
         ],
         "stats": {
-            "hp": 80,
+            "hp": 130,
             "attack": 50,
             "defense": 50,
             "special_attack": 95,
@@ -3218,7 +3218,7 @@
             "Bourdon"
         ],
         "stats": {
-            "hp": 50,
+            "hp": 100,
             "attack": 40,
             "defense": 85,
             "special_attack": 40,
@@ -3242,7 +3242,7 @@
             "Bourdon"
         ],
         "stats": {
-            "hp": 80,
+            "hp": 130,
             "attack": 70,
             "defense": 40,
             "special_attack": 100,
@@ -3268,7 +3268,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 109,
+            "hp": 159,
             "attack": 66,
             "defense": 84,
             "special_attack": 81,
@@ -3294,7 +3294,7 @@
             "Ultimapoing"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 85,
             "defense": 50,
             "special_attack": 55,
@@ -3320,7 +3320,7 @@
             "Ultimapoing"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 125,
             "defense": 60,
             "special_attack": 95,
@@ -3347,7 +3347,7 @@
             "Dracochoc"
         ],
         "stats": {
-            "hp": 77,
+            "hp": 127,
             "attack": 120,
             "defense": 90,
             "special_attack": 60,
@@ -3375,7 +3375,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 59,
+            "hp": 109,
             "attack": 74,
             "defense": 50,
             "special_attack": 35,
@@ -3403,7 +3403,7 @@
             "Balle Ombre"
         ],
         "stats": {
-            "hp": 89,
+            "hp": 139,
             "attack": 124,
             "defense": 80,
             "special_attack": 55,
@@ -3430,7 +3430,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 45,
+            "hp": 95,
             "attack": 85,
             "defense": 70,
             "special_attack": 40,
@@ -3457,7 +3457,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 65,
+            "hp": 115,
             "attack": 125,
             "defense": 100,
             "special_attack": 60,
@@ -3483,7 +3483,7 @@
             "Ecrasement"
         ],
         "stats": {
-            "hp": 95,
+            "hp": 145,
             "attack": 110,
             "defense": 95,
             "special_attack": 40,
@@ -3510,7 +3510,7 @@
             "Cyclone"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 83,
             "defense": 50,
             "special_attack": 37,
@@ -3537,7 +3537,7 @@
             "Cyclone"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 123,
             "defense": 75,
             "special_attack": 57,
@@ -3564,7 +3564,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 70,
+            "hp": 120,
             "attack": 55,
             "defense": 75,
             "special_attack": 45,
@@ -3591,7 +3591,7 @@
             "Tranche-Nuit"
         ],
         "stats": {
-            "hp": 110,
+            "hp": 160,
             "attack": 65,
             "defense": 105,
             "special_attack": 55,
@@ -3617,7 +3617,7 @@
             "Lance-Flammes"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 97,
             "defense": 66,
             "special_attack": 105,
@@ -3644,7 +3644,7 @@
             "Coupe"
         ],
         "stats": {
-            "hp": 58,
+            "hp": 108,
             "attack": 109,
             "defense": 112,
             "special_attack": 48,
@@ -3670,7 +3670,7 @@
             "Dracochoc"
         ],
         "stats": {
-            "hp": 52,
+            "hp": 102,
             "attack": 65,
             "defense": 50,
             "special_attack": 45,
@@ -3696,7 +3696,7 @@
             "Dracochoc"
         ],
         "stats": {
-            "hp": 72,
+            "hp": 122,
             "attack": 85,
             "defense": 70,
             "special_attack": 65,
@@ -3722,7 +3722,7 @@
             "Dracochoc"
         ],
         "stats": {
-            "hp": 92,
+            "hp": 142,
             "attack": 105,
             "defense": 90,
             "special_attack": 125,
@@ -3749,7 +3749,7 @@
             "Bourdon"
         ],
         "stats": {
-            "hp": 55,
+            "hp": 105,
             "attack": 85,
             "defense": 55,
             "special_attack": 50,
@@ -3775,7 +3775,7 @@
             "Bourdon"
         ],
         "stats": {
-            "hp": 85,
+            "hp": 135,
             "attack": 60,
             "defense": 65,
             "special_attack": 135,
@@ -3802,7 +3802,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 91,
+            "hp": 141,
             "attack": 90,
             "defense": 129,
             "special_attack": 90,
@@ -3830,7 +3830,7 @@
             "Mawashi Geri"
         ],
         "stats": {
-            "hp": 91,
+            "hp": 141,
             "attack": 129,
             "defense": 90,
             "special_attack": 72,
@@ -3858,7 +3858,7 @@
             "Mawashi Geri"
         ],
         "stats": {
-            "hp": 91,
+            "hp": 141,
             "attack": 90,
             "defense": 72,
             "special_attack": 90,
@@ -3884,7 +3884,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 79,
+            "hp": 129,
             "attack": 115,
             "defense": 70,
             "special_attack": 125,
@@ -3912,7 +3912,7 @@
             "Tonnerre"
         ],
         "stats": {
-            "hp": 79,
+            "hp": 129,
             "attack": 115,
             "defense": 70,
             "special_attack": 125,
@@ -3939,7 +3939,7 @@
             "Colere"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 120,
             "defense": 100,
             "special_attack": 150,
@@ -3966,7 +3966,7 @@
             "Colere"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 150,
             "defense": 120,
             "special_attack": 120,
@@ -3994,7 +3994,7 @@
             "Seisme"
         ],
         "stats": {
-            "hp": 89,
+            "hp": 139,
             "attack": 125,
             "defense": 90,
             "special_attack": 115,
@@ -4022,7 +4022,7 @@
             "Laser Glace"
         ],
         "stats": {
-            "hp": 125,
+            "hp": 175,
             "attack": 130,
             "defense": 90,
             "special_attack": 130,
@@ -4049,7 +4049,7 @@
             "Double Pied"
         ],
         "stats": {
-            "hp": 91,
+            "hp": 141,
             "attack": 72,
             "defense": 90,
             "special_attack": 129,
@@ -4075,7 +4075,7 @@
             "Charge"
         ],
         "stats": {
-            "hp": 100,
+            "hp": 150,
             "attack": 77,
             "defense": 77,
             "special_attack": 128,
@@ -4102,7 +4102,7 @@
             "Luminocanon"
         ],
         "stats": {
-            "hp": 71,
+            "hp": 121,
             "attack": 120,
             "defense": 95,
             "special_attack": 120,

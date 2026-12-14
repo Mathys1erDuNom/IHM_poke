@@ -15,7 +15,7 @@
     }
   },
   "damage_formula": {
-    "power_ratio_divisor": 2,
+    "power_ratio_divisor": 4,
     "base_add": 2,
     "minimum_damage": 1
   },
