@@ -291,6 +291,13 @@ class BattleEngineTests(unittest.TestCase):
         self.assertTrue(all(not pokemon["name"].lower().endswith("_shiny") for pokemon in always))
         self.assertFalse(any(pokemon["shiny"] for pokemon in never))
 
+    def test_player_battler_uses_owned_attacks_over_species_defaults(self):
+        species = self.data.pokemon_by_id["bulbizarre"]
+        owned_moves = [move_id for move_id in self.data.attacks if move_id not in species["move_ids"]][:2]
+        owned = {"name": "Bulbizarre", "ivs": {}, "stats": {}, "attacks": [self.data.attacks[m]["name"] for m in owned_moves]}
+        battler = self.data.player_battler(owned)
+        self.assertEqual([move["id"] for move in battler["moves"]], owned_moves)
+
     def test_predefined_team_calculates_stats_from_member_ivs(self):
         team_definition = self.data.teams[0]
         member = team_definition["pokemon"][0]

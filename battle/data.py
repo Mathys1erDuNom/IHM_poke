@@ -257,6 +257,14 @@ class BattleData:
         species = self.find_owned_species(owned_record)
         if not species:
             return None
+        # Les attaques réellement possédées (new_captures.attacks) remplacent celles de l'espèce.
+        owned_move_ids = [
+            self._resolve_attack_id(name) for name in owned_record.get("attacks") or []
+            if isinstance(name, str)
+        ]
+        owned_move_ids = [move_id for move_id in owned_move_ids if move_id in self.attacks]
+        if owned_move_ids:
+            species = {**species, "move_ids": owned_move_ids}
         return self.create_battler(species, iv_min, iv_max, owned_record)
 
     def enemy_battler(self, pokemon_record, iv_min, iv_max, team_config=None):

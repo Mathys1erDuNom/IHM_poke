@@ -370,7 +370,7 @@ def mes_pokemons():
 def _owned_battle_pokemon(user_id):
     with get_cursor() as cur:
         cur.execute("""
-            SELECT name, ivs, stats, image, captured_at
+            SELECT name, ivs, stats, image, attacks, captured_at
             FROM new_captures
             WHERE user_id = %s
             ORDER BY captured_at DESC, name ASC
@@ -446,7 +446,7 @@ def create_battle():
 
     with get_cursor() as cur:
         cur.execute("""
-            SELECT name, ivs, stats, image
+            SELECT name, ivs, stats, image, attacks
             FROM new_captures
             WHERE user_id = %s AND name = ANY(%s)
         """, (discord_user["id"], names))
