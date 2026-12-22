@@ -83,7 +83,10 @@ async function init() {
       const pokemons = await fetchJSON("/api/me/pokemons");
       allCollections = [{ user_id: personalUserId, display_name: personalDisplayName || getDisplayName(personalUserId), pokemons }];
     } else {
-      allCollections = await fetchJSON("/api/collections");
+      // Les collections des autres dresseurs ne sont visibles qu'une fois connecté
+      loadingStateEl.textContent = "Connecte-toi avec Discord pour voir les collections.";
+      loadingStateEl.hidden = false;
+      return;
     }
   } catch (err) {
     loadingStateEl.textContent = "Impossible de charger la collection. Vérifie la connexion à la base.";

@@ -50,7 +50,8 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.getenv("SESSION_COOKIE_SECURE", "").lower() in {"1", "true", "yes"},
+    # Activé par défaut ; mettre SESSION_COOKIE_SECURE=0 uniquement pour tester en http local
+    SESSION_COOKIE_SECURE=os.getenv("SESSION_COOKIE_SECURE", "1").lower() in {"1", "true", "yes"},
     PERMANENT_SESSION_LIFETIME=timedelta(days=7),
 )
 BATTLE_DATA = BattleData()
@@ -109,6 +110,12 @@ def ensure_table_exists():
                 user_id TEXT NOT NULL,
                 play_date DATE NOT NULL,
                 PRIMARY KEY (user_id, play_date)
+            );
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS quiz_used_challenges (
+                challenge_id TEXT PRIMARY KEY,
+                used_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
         """)
         cur.execute("""
@@ -779,12 +786,11 @@ def quiz():
             reset_at=quiz_next_reset().strftime("%H:%M"),
         )
     quiz_question = choose_quiz_question()
-    random_reward = choose_random_pokemon_reward()
     challenge_id = secrets.token_urlsafe(24)
+    # La récompense n'est tirée qu'à la bonne réponse : rien d'utile dans le cookie
     session["quiz_challenge"] = {
         "id": challenge_id,
         "answer_digest": quiz_answer_digest(challenge_id, quiz_question["answer"]),
-        "pokemon": random_reward,
     }
     question = {
         "question": quiz_question["question"],
@@ -813,6 +819,17 @@ def quiz_answer():
     ):
         return jsonify({"message": "Cette question n'est plus active. Recharge le quiz."}), 409
 
+    # Un défi n'a qu'une tentative, même si le cookie de session est restauré par le client
+    with get_cursor() as cur:
+        cur.execute("""
+            INSERT INTO quiz_used_challenges (challenge_id) VALUES (%s)
+            ON CONFLICT DO NOTHING
+            RETURNING challenge_id
+        """, (challenge["id"],))
+        if cur.fetchone() is None:
+            session.pop("quiz_challenge", None)
+            return jsonify({"message": "Cette question n'est plus active. Recharge le quiz."}), 409
+
     submitted_digest = quiz_answer_digest(challenge["id"], payload["answer"])
     if not hmac.compare_digest(submitted_digest, challenge["answer_digest"]):
         session.pop("quiz_challenge", None)
@@ -821,7 +838,7 @@ def quiz_answer():
             "message": "Mauvaise réponse. Tu ne peux plus répondre à cette question.",
         })
 
-    reward = challenge["pokemon"]
+    reward = choose_random_pokemon_reward()
     user_id = session["discord_user"]["id"]
     pokemon_name = reward["name"]
     with get_cursor() as cur:
@@ -1013,6 +1030,13 @@ def badge_image(filename):
     return send_from_directory(os.path.join(BASE_DIR, "images", "badges"), filename)
 
 
+def require_login():
+    """Renvoie une réponse 401 si personne n'est connecté, sinon None."""
+    if not session.get("discord_user"):
+        return jsonify({"error": "Authentification requise."}), 401
+    return None
+
+
 @app.route("/api/collections")
 def list_collections():
     """
@@ -1020,6 +1044,8 @@ def list_collections():
     Format : [{ "user_id": "...", "pokemons": [...] }, ...]
     Les dresseurs sont triés par taille de collection décroissante.
     """
+    if (err := require_login()):
+        return err
     with get_cursor() as cur:
         cur.execute("""
             SELECT user_id, name, ivs, stats, image, type, attacks, current_xp, xp_evo, evo, captured_at
@@ -1051,6 +1077,8 @@ def list_collections():
 @app.route("/api/trainers")
 def list_trainers():
     """Retourne chaque dresseur (user_id) présent dans la table, avec son nombre de Pokémon."""
+    if (err := require_login()):
+        return err
     with get_cursor() as cur:
         cur.execute("""
             SELECT user_id, COUNT(*) AS total
@@ -1065,6 +1093,8 @@ def list_trainers():
 @app.route("/api/trainers/<user_id>/pokemons")
 def list_pokemons(user_id):
     """Retourne la collection complète d'un dresseur, du Pokémon le plus récent au plus ancien."""
+    if (err := require_login()):
+        return err
     with get_cursor() as cur:
         cur.execute("""
             SELECT name, ivs, stats, image, type, attacks, current_xp, xp_evo, evo, captured_at
@@ -1100,6 +1130,8 @@ def list_my_pokemons():
 @app.route("/api/search")
 def search_pokemon():
     """Recherche un Pokémon par nom, tous dresseurs confondus (utile pour retrouver qui a quoi)."""
+    if (err := require_login()):
+        return err
     query = request.args.get("q", "").strip()
     if not query:
         return jsonify([])
@@ -1119,4 +1151,5 @@ def search_pokemon():
 
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    # Debug (console Werkzeug = exécution de code) désactivé sauf FLASK_DEBUG=1 explicite
+    app.run(host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG", "").lower() in {"1", "true", "yes"})
