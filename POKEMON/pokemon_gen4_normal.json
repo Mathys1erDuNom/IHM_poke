@@ -510,7 +510,7 @@
         "current_xp": 0,
         "xp_evo": 280,
         "evo": {
-            "name": "Rosélia",
+            "name": "Roselia",
             "file": "pokemon_gen3_normal.json"
         }
     },
@@ -2758,6 +2758,34 @@
             "special_attack": 100,
             "special_defense": 100,
             "speed": 100
+        },
+        "current_xp": 0,
+        "xp_evo": 600,
+        "evo": {
+            "name": "Shaymin_forme_celeste",
+            "file": "pokemon_gen4_normal.json"
+        }
+    },
+    {
+        "name": "Shaymin_forme_celeste",
+        "type": [
+            "plante",
+            "vol"
+        ],
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10006.png",
+        "attacks": [
+            "Tempete Verte",
+            "Psyko",
+            "Eclat Magique",
+            "Lame d'Air"
+        ],
+        "stats": {
+            "hp": 100,
+            "attack": 103,
+            "defense": 75,
+            "special_attack": 120,
+            "special_defense": 75,
+            "speed": 127
         },
         "current_xp": 0,
         "xp_evo": 600,
