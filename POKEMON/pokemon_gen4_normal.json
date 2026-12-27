@@ -2630,6 +2630,34 @@
         "current_xp": 0,
         "xp_evo": 680,
         "evo": {
+            "name": "Giratina_forme_originelle",
+            "file": "pokemon_gen4_normal.json"
+        }
+    },
+    {
+        "name": "Giratina_forme_originelle",
+        "type": [
+            "spectre",
+            "dragon"
+        ],
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10007.png",
+        "attacks": [
+            "Telluriforce",
+            "Dracogriffe",
+            "Balle Ombre",
+            "Aurasphere"
+        ],
+        "stats": {
+            "hp": 200,
+            "attack": 120,
+            "defense": 100,
+            "special_attack": 120,
+            "special_defense": 100,
+            "speed": 90
+        },
+        "current_xp": 0,
+        "xp_evo": 680,
+        "evo": {
             "name": "pas evo",
             "file": "pas evo"
         }
