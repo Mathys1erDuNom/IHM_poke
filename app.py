@@ -350,11 +350,14 @@ def compte():
     discord_user = session.get("discord_user")
     if not discord_user:
         return redirect(url_for("connexion"))
+    with get_cursor() as cur:
+        is_champion = is_league_champion(cur, discord_user["id"])
     return render_template(
         "compte.html",
         leaderboard=get_leaderboard(discord_user),
         discord_user=discord_user,
         badges_by_region=get_badges_by_region(discord_user["id"]),
+        is_champion=is_champion,
     )
 
 
@@ -410,6 +413,13 @@ def _owned_battle_pokemon(user_id):
     return output
 
 
+def is_league_champion(cur, user_id):
+    """Vrai si l'utilisateur est actuellement le Champion de la Ligue."""
+    cur.execute("SELECT player_id, team FROM league_champion WHERE id = 1")
+    row = cur.fetchone()
+    return bool(row) and row["player_id"] == user_id
+
+
 def league_champion_team(cur):
     """Équipe du Champion de la Ligue : celle du dernier vainqueur, sinon l'équipe par défaut."""
     cur.execute("SELECT player_id, team FROM league_champion WHERE id = 1")
@@ -428,8 +438,10 @@ def combat_setup():
     if not discord_user:
         return redirect(url_for("connexion"))
     pokemon = _owned_battle_pokemon(discord_user["id"])
+    with get_cursor() as cur:
+        is_champion = is_league_champion(cur, discord_user["id"])
     default_mode = request.args.get("mode", "team")
-    if default_mode not in {"team", "waves", "league"}:
+    if default_mode not in {"team", "waves", "league"} or (default_mode == "league" and is_champion):
         default_mode = "team"
     return render_template(
         "combat_select.html",
@@ -438,6 +450,7 @@ def combat_setup():
         regions=regions_visibles(discord_user["id"]),
         max_team_size=BATTLE_DATA.config["combat"]["max_team_size"],
         default_mode=default_mode,
+        is_champion=is_champion,
     )
 
 
@@ -495,6 +508,8 @@ def create_battle():
         enemy_team = BATTLE_ENEMIES.random_wave_team(wave)
     elif mode == "league":
         with get_cursor() as cur:
+            if is_league_champion(cur, discord_user["id"]):
+                return jsonify({"error": "Tu es le Champion de la Ligue : tu ne peux pas le défier."}), 403
             enemy_team = league_champion_team(cur)
         wave = 0
     else:

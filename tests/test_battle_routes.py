@@ -509,6 +509,17 @@ class BattleRouteTests(unittest.TestCase):
         self.assertEqual(switch.json["player_active"], 1)
         self.assertEqual(switch.json["status"], "ongoing")
 
+    def test_league_champion_cannot_challenge_league_and_sees_it_displayed(self):
+        self.database.champion = {"player_id": "trainer-1", "team": []}
+
+        compte = self.client.get("/compte").data
+        self.assertIn("Tu es le Champion de la Ligue".encode(), compte)
+        self.assertNotIn(b"mode=league", compte)
+        self.assertNotIn(b'value="league"', self.client.get("/combat?mode=league").data)
+
+        response = self.client.post("/api/battles", json={"mode": "league", "pokemon_names": ["Pikachu"]})
+        self.assertEqual(response.status_code, 403)
+
     def test_battle_api_requires_authentication(self):
         with self.client.session_transaction() as browser_session:
             browser_session.clear()

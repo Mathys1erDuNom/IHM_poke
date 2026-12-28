@@ -33,8 +33,9 @@
               <div class="battle-mode-options">
                 <label class="battle-mode-option"><input type="radio" name="mode" value="team" {% if default_mode == 'team' %}checked{% endif %} /> <span>Combat contre une équipe</span></label>
                 <label class="battle-mode-option"><input type="radio" name="mode" value="waves" {% if default_mode == 'waves' %}checked{% endif %} /> <span>Vagues / Série</span></label>
-                <label class="battle-mode-option"><input type="radio" name="mode" value="league" {% if default_mode == 'league' %}checked{% endif %} /> <span>Combat de ligue</span></label>
+                {% if not is_champion %}<label class="battle-mode-option"><input type="radio" name="mode" value="league" {% if default_mode == 'league' %}checked{% endif %} /> <span>Combat de ligue</span></label>{% endif %}
               </div>
+              {% if is_champion %}<p class="battle-notice">Tu es le Champion de la Ligue : le combat de ligue ne t'est pas accessible.</p>{% endif %}
             </fieldset>
 
             <section class="battle-enemy-options" id="enemy-options">
