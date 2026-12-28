@@ -521,6 +521,50 @@ class BattleRouteTests(unittest.TestCase):
         response = self.client.post("/api/battles", json={"mode": "league", "pokemon_names": ["Pikachu"]})
         self.assertEqual(response.status_code, 403)
 
+    def test_league_champion_earns_300_per_elapsed_day_once(self):
+        import datetime
+        today = datetime.date(2026, 12, 28)
+
+        class StubCursor:
+            def __init__(self):
+                self.row = {"player_id": "trainer-1", "last_paid_on": today - datetime.timedelta(days=3), "today": today}
+                self.executed = []
+
+            def execute(self, query, params=None):
+                self.executed.append((" ".join(query.split()), params))
+                if query.strip().startswith("UPDATE league_champion"):
+                    self.row["last_paid_on"] = params[0]
+
+            def fetchone(self):
+                return self.row
+
+        cur = StubCursor()
+        self.site.pay_league_champion_daily(cur)
+        insert = [params for query, params in cur.executed if query.startswith("INSERT INTO argent")]
+        self.assertEqual(insert, [("trainer-1", 900)])  # 3 jours × 300
+        self.assertEqual(cur.executed[1][1], (today,))  # date de versement avancée à aujourd'hui
+
+        cur.executed.clear()
+        self.site.pay_league_champion_daily(cur)  # déjà payé aujourd'hui : rien
+        self.assertFalse([query for query, _ in cur.executed if query.startswith(("INSERT", "UPDATE"))])
+
+    def test_league_attempt_blocks_for_three_days(self):
+        import datetime
+        attempted = datetime.datetime(2026, 12, 25, 10, 0, tzinfo=datetime.timezone.utc)
+
+        class StubCursor:
+            row = {"available_at": attempted + datetime.timedelta(days=3)}
+
+            def execute(self, query, params=None):
+                pass
+
+            def fetchone(self):
+                return self.row
+
+        self.assertEqual(self.site.league_available_at(StubCursor(), "trainer-1"), attempted + datetime.timedelta(days=3))
+        StubCursor.row = None
+        self.assertIsNone(self.site.league_available_at(StubCursor(), "trainer-1"))
+
     def test_battle_api_requires_authentication(self):
         with self.client.session_transaction() as browser_session:
             browser_session.clear()

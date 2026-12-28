@@ -142,6 +142,20 @@ def ensure_table_exists():
                 won_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
         """)
+        cur.execute("""
+            ALTER TABLE league_champion
+            ADD COLUMN IF NOT EXISTS last_paid_on DATE NOT NULL DEFAULT CURRENT_DATE;
+        """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS league_attempts (
+                id BIGSERIAL PRIMARY KEY,
+                user_id TEXT NOT NULL,
+                attempted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        """)
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS league_attempts_user_idx ON league_attempts (user_id, attempted_at DESC);
+        """)
         conn.commit()
     finally:
         conn.close()
@@ -350,10 +364,13 @@ def compte():
     discord_user = session.get("discord_user")
     if not discord_user:
         return redirect(url_for("connexion"))
+    with get_cursor() as cur:
+        league_at = league_available_at(cur, discord_user["id"])
     return render_template(
         "compte.html",
         leaderboard=get_leaderboard(discord_user),
         discord_user=discord_user,
+        league_available_at=league_at,
         badges_by_region=get_badges_by_region(discord_user["id"]),
     )
 
@@ -410,11 +427,44 @@ def _owned_battle_pokemon(user_id):
     return output
 
 
+def league_available_at(cur, user_id):
+    """Date à partir de laquelle le joueur peut re-défier le champion ; None si c'est possible maintenant."""
+    cur.execute("""
+        SELECT attempted_at + INTERVAL '3 days' AS available_at
+        FROM league_attempts
+        WHERE user_id = %s AND attempted_at > NOW() - INTERVAL '3 days'
+        ORDER BY attempted_at DESC
+        LIMIT 1
+    """, (user_id,))
+    row = cur.fetchone()
+    return row["available_at"] if row else None
+
+
 def is_league_champion(cur, user_id):
     """Vrai si l'utilisateur est actuellement le Champion de la Ligue."""
     cur.execute("SELECT player_id, team FROM league_champion WHERE id = 1")
     row = cur.fetchone()
     return bool(row) and row["player_id"] == user_id
+
+
+LEAGUE_CHAMPION_DAILY_GOLD = 300
+
+
+def pay_league_champion_daily(cur):
+    """Verse 300 Croco Dollars par jour écoulé depuis le dernier versement au Champion de la Ligue."""
+    # shortcut: calcul paresseux au passage d'une requête, pas de tâche planifiée ; à remplacer par un cron si besoin de versements à heure fixe
+    cur.execute("SELECT player_id, last_paid_on, CURRENT_DATE AS today FROM league_champion WHERE id = 1 FOR UPDATE")
+    row = cur.fetchone()
+    if not row or row["last_paid_on"] >= row["today"]:
+        return
+    days = (row["today"] - row["last_paid_on"]).days
+    cur.execute("UPDATE league_champion SET last_paid_on = %s WHERE id = 1", (row["today"],))
+    cur.execute("""
+        INSERT INTO argent (user_id, balance)
+        VALUES (%s, %s)
+        ON CONFLICT (user_id)
+        DO UPDATE SET balance = argent.balance + EXCLUDED.balance
+    """, (row["player_id"], days * LEAGUE_CHAMPION_DAILY_GOLD))
 
 
 def viewer_is_champion():
@@ -424,6 +474,7 @@ def viewer_is_champion():
         return False
     if "is_champion" not in g:
         with get_cursor() as cur:
+            pay_league_champion_daily(cur)
             g.is_champion = is_league_champion(cur, discord_user["id"])
     return g.is_champion
 
@@ -452,11 +503,14 @@ def combat_setup():
         return redirect(url_for("connexion"))
     pokemon = _owned_battle_pokemon(discord_user["id"])
     default_mode = request.args.get("mode", "team")
-    if default_mode not in {"team", "waves", "league"} or (default_mode == "league" and viewer_is_champion()):
+    with get_cursor() as cur:
+        league_at = league_available_at(cur, discord_user["id"])
+    if default_mode not in {"team", "waves", "league"} or (default_mode == "league" and (viewer_is_champion() or league_at)):
         default_mode = "team"
     return render_template(
         "combat_select.html",
         discord_user=discord_user,
+        league_available_at=league_at,
         pokemon=pokemon,
         regions=regions_visibles(discord_user["id"]),
         max_team_size=BATTLE_DATA.config["combat"]["max_team_size"],
@@ -520,6 +574,10 @@ def create_battle():
         with get_cursor() as cur:
             if is_league_champion(cur, discord_user["id"]):
                 return jsonify({"error": "Tu es le Champion de la Ligue : tu ne peux pas le défier."}), 403
+            available_at = league_available_at(cur, discord_user["id"])
+            if available_at:
+                return jsonify({"error": f"Tu pourras défier le champion à partir du {available_at.strftime('%d/%m à %H:%M')}."}), 429
+            cur.execute("INSERT INTO league_attempts (user_id) VALUES (%s)", (discord_user["id"],))  # noté avant le combat
             enemy_team = league_champion_team(cur)
         wave = 0
     else:
@@ -769,11 +827,13 @@ def play_battle_turn(battle_id):
                     WHERE user_id = %s AND name = ANY(%s)
                 """, (discord_user["id"], [pokemon["name"] for pokemon in state["player_team"]]))
                 champion_team = [dict(record) for record in cur.fetchall()]
+                pay_league_champion_daily(cur)  # l'ancien champion touche ce qu'il a gagné jusqu'à aujourd'hui
                 cur.execute("""
-                    INSERT INTO league_champion (id, player_id, team, won_at)
-                    VALUES (1, %s, %s, NOW())
+                    INSERT INTO league_champion (id, player_id, team, won_at, last_paid_on)
+                    VALUES (1, %s, %s, NOW(), CURRENT_DATE)
                     ON CONFLICT (id) DO UPDATE
-                    SET player_id = EXCLUDED.player_id, team = EXCLUDED.team, won_at = EXCLUDED.won_at
+                    SET player_id = EXCLUDED.player_id, team = EXCLUDED.team,
+                        won_at = EXCLUDED.won_at, last_paid_on = EXCLUDED.last_paid_on
                 """, (discord_user["id"], psycopg2.extras.Json(champion_team)))
                 state.setdefault("log", []).append({
                     "text": "Tu deviens le nouveau Champion de la Ligue !",
