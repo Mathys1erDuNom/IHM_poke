@@ -16,7 +16,7 @@
     "probas_effect": null
   },
   {
-    "name": "Griffe",
+    "name": "Grionfe",
     "type": "normal",
     "damage": 18,
     "category": "physique",
@@ -1094,5 +1094,46 @@
     "category": "special",
     "effect": null,
     "probas_effect": null
+  },
+  {
+    "name": "Charge Foudre",
+    "type": "electrique",
+    "damage": 130,
+    "category": "physique",
+    "effect": "paralysis",
+    "probas_effect": 0.5
+  },
+  {
+    "name": "Fatal Foudre",
+    "type": "electrique",
+    "damage": 110,
+    "category": "physique",
+    "effect": "paralysis",
+    "probas_effect": 0.5
+  },
+  {
+    "name": "Revenant",
+    "type": "spectre",
+    "damage": 120,
+    "category": "physique",
+    "effect": null,
+    "probas_effect": null
+  },
+  {
+    "name": "Fulmigraine",
+    "type": "plante",
+    "damage": 120,
+    "category": "physique",
+    "effect": "debuff_defense_spe",
+    "probas_effect": 1
+  },
+  {
+    "name": "Giclédo",
+    "type": "eau",
+    "damage": 150,
+    "category": "special",
+    "effect": null,
+    "probas_effect": null
   }
+
 ]
