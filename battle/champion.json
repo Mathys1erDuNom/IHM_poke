@@ -3,7 +3,17 @@
     "id": "champion_de_ligue",
     "name": "Champion de la Ligue",
     "pokemon": [
-      {"name": "Racaillou", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}}
+      {"name": "Dracolosse", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}},
+      {"name": "Dracaufeu", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}},
+      {"name": "Leviator", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}},
+      {"name": "Ho-Oh", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}},
+      {"name": "Giratina", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}},
+      {"name": "Zekrom", "ivs": {"hp": 31, "attack": 31, "defense": 31, "special_attack": 31, "special_defense": 31, "speed": 31}}
+    
+    
+    
     ]
   }
 ]
+
+
