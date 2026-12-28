@@ -33,13 +33,13 @@
         <span class="lens lens-small lens-green"></span>
       </div>
 
-      <h1 class="brand">Pokédex</h1>
+      <h1 class="brand">Pokédex{% if is_champion %} 👑{% endif %}</h1>
     </div>
 
     <div class="screen">
 
       <div class="screen-topline">
-        <span>Bienvenue{% if discord_user %}, {{ discord_user.name }}{% endif %}</span>
+        <span>Bienvenue{% if discord_user %}, {{ discord_user.name }}{% endif %}{% if is_champion %} · Champion de la Ligue 👑{% endif %}</span>
       </div>
 
       <div class="screen-body">

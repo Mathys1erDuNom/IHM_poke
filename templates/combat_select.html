@@ -16,7 +16,7 @@
         <span class="lens lens-big"></span><span class="lens lens-small lens-red"></span>
         <span class="lens lens-small lens-yellow"></span><span class="lens lens-small lens-green"></span>
       </div>
-      <h1 class="brand">Préparer un combat</h1>
+      <h1 class="brand">Préparer un combat{% if is_champion %} 👑{% endif %}</h1>
       <a href="{{ url_for('compte') }}" class="back-button">← Retour</a>
     </header>
     <main class="screen">

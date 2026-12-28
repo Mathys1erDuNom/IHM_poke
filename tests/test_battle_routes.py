@@ -514,6 +514,7 @@ class BattleRouteTests(unittest.TestCase):
 
         compte = self.client.get("/compte").data
         self.assertIn("Tu es le Champion de la Ligue".encode(), compte)
+        self.assertIn("👑".encode(), self.client.get("/").data)  # couronne visible hors combat
         self.assertNotIn(b"mode=league", compte)
         self.assertNotIn(b'value="league"', self.client.get("/combat?mode=league").data)
 

@@ -11,7 +11,7 @@ import psycopg2
 import psycopg2.extras
 import requests
 from dotenv import load_dotenv
-from flask import Flask, jsonify, redirect, render_template, request, send_from_directory, session, url_for
+from flask import Flask, g, jsonify, redirect, render_template, request, send_from_directory, session, url_for
 from battle.data import BattleData, normalize_name
 from battle.enemy import EnemyGenerator
 from battle.engine import BattleEngine
@@ -350,14 +350,11 @@ def compte():
     discord_user = session.get("discord_user")
     if not discord_user:
         return redirect(url_for("connexion"))
-    with get_cursor() as cur:
-        is_champion = is_league_champion(cur, discord_user["id"])
     return render_template(
         "compte.html",
         leaderboard=get_leaderboard(discord_user),
         discord_user=discord_user,
         badges_by_region=get_badges_by_region(discord_user["id"]),
-        is_champion=is_champion,
     )
 
 
@@ -420,6 +417,22 @@ def is_league_champion(cur, user_id):
     return bool(row) and row["player_id"] == user_id
 
 
+def viewer_is_champion():
+    """Statut du visiteur connecté, calculé une fois par requête."""
+    discord_user = session.get("discord_user")
+    if not discord_user:
+        return False
+    if "is_champion" not in g:
+        with get_cursor() as cur:
+            g.is_champion = is_league_champion(cur, discord_user["id"])
+    return g.is_champion
+
+
+@app.context_processor
+def inject_champion():
+    return {"is_champion": viewer_is_champion()}
+
+
 def league_champion_team(cur):
     """Équipe du Champion de la Ligue : celle du dernier vainqueur, sinon l'équipe par défaut."""
     cur.execute("SELECT player_id, team FROM league_champion WHERE id = 1")
@@ -438,10 +451,8 @@ def combat_setup():
     if not discord_user:
         return redirect(url_for("connexion"))
     pokemon = _owned_battle_pokemon(discord_user["id"])
-    with get_cursor() as cur:
-        is_champion = is_league_champion(cur, discord_user["id"])
     default_mode = request.args.get("mode", "team")
-    if default_mode not in {"team", "waves", "league"} or (default_mode == "league" and is_champion):
+    if default_mode not in {"team", "waves", "league"} or (default_mode == "league" and viewer_is_champion()):
         default_mode = "team"
     return render_template(
         "combat_select.html",
@@ -450,7 +461,6 @@ def combat_setup():
         regions=regions_visibles(discord_user["id"]),
         max_team_size=BATTLE_DATA.config["combat"]["max_team_size"],
         default_mode=default_mode,
-        is_champion=is_champion,
     )
 
 

@@ -19,14 +19,14 @@
         <span class="lens lens-small lens-yellow"></span>
         <span class="lens lens-small lens-green"></span>
       </div>
-      <h1 class="brand">Mon compte</h1>
+      <h1 class="brand">Mon compte{% if is_champion %} 👑{% endif %}</h1>
       <a href="{{ url_for('index') }}" class="back-button">← Accueil</a>
       <a href="{{ url_for('deconnexion') }}" class="back-button">Déconnexion</a>
     </div>
 
     <div class="screen">
       <div class="screen-topline">
-        <span>Bienvenue, {{ discord_user.name }}</span>
+        <span>Bienvenue, {{ discord_user.name }}{% if is_champion %} · Champion de la Ligue 👑{% endif %}</span>
       </div>
       <div class="screen-body">
         <div class="home-content">

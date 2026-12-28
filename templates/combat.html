@@ -16,7 +16,7 @@
         <span class="lens lens-big"></span><span class="lens lens-small lens-red"></span>
         <span class="lens lens-small lens-yellow"></span><span class="lens lens-small lens-green"></span>
       </div>
-      <h1 class="brand">Combat Pokémon</h1>
+      <h1 class="brand">Combat Pokémon{% if is_champion %} 👑{% endif %}</h1>
       <a href="{{ url_for('combat_setup') }}" class="back-button">Quitter</a>
     </header>
     <main class="screen" id="battle-app"
