@@ -97,6 +97,9 @@ class EnemyGenerator:
         definition = next((team for team in teams if team["id"] == team_id), None)
         if not definition:
             return []
+        return self.definition_team(definition, iv_min, iv_max)
+
+    def definition_team(self, definition, iv_min=None, iv_max=None):
         params = self.config["team_mode"]
         output = []
         for member in definition["pokemon"]:

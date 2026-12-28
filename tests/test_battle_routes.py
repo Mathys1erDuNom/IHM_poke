@@ -10,6 +10,7 @@ class FakeDatabase:
         self.badges = set()
         self.balances = {}
         self.quiz_days = set()
+        self.champion = None
 
     def connect(self, *args, **kwargs):
         return FakeConnection(self)
@@ -57,6 +58,12 @@ class FakeCursor:
                     if row["name"] == target_name
                     or (row["name"].startswith(target_name) and row["name"][len(target_name):].isdigit())
                 ]
+        elif compact.startswith("select player_id, team from league_champion"):
+            if self.database.champion:
+                self.row = dict(self.database.champion)
+        elif compact.startswith("insert into league_champion"):
+            player_id, team = params
+            self.database.champion = {"player_id": player_id, "team": team.adapted}
         elif compact.startswith("insert into web_battles"):
             self.database.battles[params[0]] = params[2].adapted
         elif compact.startswith("select state from web_battles"):
@@ -121,6 +128,7 @@ class BattleRouteTests(unittest.TestCase):
         self.database.badges.clear()
         self.database.balances.clear()
         self.database.quiz_days.clear()
+        self.database.champion = None
         self.database.captures = [{
             "name": "Pikachu",
             "ivs": {"hp": 20, "attack": 20, "defense": 20, "special_attack": 20, "special_defense": 20, "speed": 20},
@@ -163,6 +171,37 @@ class BattleRouteTests(unittest.TestCase):
         })
         self.assertEqual(turn.status_code, 200, turn.json)
         self.assertEqual(turn.json["status"], "won")
+
+    def test_league_victory_crowns_the_winner_and_their_team_becomes_the_champion(self):
+        self.assertIn(b"Combat de ligue", self.client.get("/compte").data)
+        self.assertEqual(self.client.get("/combat?mode=league").status_code, 200)
+
+        response = self.client.post("/api/battles", json={"mode": "league", "pokemon_names": ["Pikachu"]})
+        self.assertEqual(response.status_code, 200, response.json)
+        battle_id = response.json["battle_id"]
+        state = self.client.get(f"/api/battles/{battle_id}").json
+        self.assertEqual(state["mode"], "league")
+        self.assertEqual(len(state["enemy_team"]), 6)  # pas de champion en base : équipe par défaut
+
+        state["player_team"][0]["stats"]["speed"] = 10000
+        state["enemy_team"] = state["enemy_team"][:1]
+        state["enemy_team"][0]["types"] = ["normal"]
+        state["enemy_team"][0]["hp"] = 1
+        self.database.battles[battle_id] = state
+        move = next(move for move in state["player_team"][0]["moves"] if move["power"] > 0)
+        move["power"] = 999
+        move["accuracy"] = 100
+
+        turn = self.client.post(f"/api/battles/{battle_id}/turn", json={
+            "action": {"kind": "move", "move_id": move["id"]},
+        })
+        self.assertEqual(turn.json["status"], "won")
+        self.assertEqual(self.database.champion["player_id"], "trainer-1")
+        self.assertEqual([pokemon["name"] for pokemon in self.database.champion["team"]], ["Pikachu"])
+
+        next_battle = self.client.post("/api/battles", json={"mode": "league", "pokemon_names": ["Pikachu"]}).json
+        next_state = self.client.get(f"/api/battles/{next_battle['battle_id']}").json
+        self.assertEqual([pokemon["name"] for pokemon in next_state["enemy_team"]], ["Pikachu"])
 
     def test_predefined_team_and_waves_share_the_engine(self):
         region = self.site.BATTLE_DATA.regions[0]

@@ -134,6 +134,14 @@ def ensure_table_exists():
                 UNIQUE(user_id, badge_id)
             );
         """)
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS league_champion (
+                id INT PRIMARY KEY CHECK (id = 1),
+                player_id TEXT NOT NULL,
+                team JSONB NOT NULL,
+                won_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        """)
         conn.commit()
     finally:
         conn.close()
@@ -402,18 +410,34 @@ def _owned_battle_pokemon(user_id):
     return output
 
 
+def league_champion_team(cur):
+    """Équipe du Champion de la Ligue : celle du dernier vainqueur, sinon l'équipe par défaut."""
+    cur.execute("SELECT player_id, team FROM league_champion WHERE id = 1")
+    row = cur.fetchone()
+    if row:
+        battlers = [BATTLE_DATA.player_battler(record) for record in row["team"]]
+        battlers = [battler for battler in battlers if battler]
+        if battlers:
+            return battlers
+    return BATTLE_ENEMIES.definition_team(BATTLE_DATA.league_team)
+
+
 @app.route("/combat")
 def combat_setup():
     discord_user = session.get("discord_user")
     if not discord_user:
         return redirect(url_for("connexion"))
     pokemon = _owned_battle_pokemon(discord_user["id"])
+    default_mode = request.args.get("mode", "team")
+    if default_mode not in {"team", "waves", "league"}:
+        default_mode = "team"
     return render_template(
         "combat_select.html",
         discord_user=discord_user,
         pokemon=pokemon,
         regions=regions_visibles(discord_user["id"]),
         max_team_size=BATTLE_DATA.config["combat"]["max_team_size"],
+        default_mode=default_mode,
     )
 
 
@@ -437,7 +461,7 @@ def create_battle():
     enemy_mode = payload.get("enemy_mode", "predefined")
     region_id = payload.get("region_id")
     max_team_size = BATTLE_DATA.config["combat"]["max_team_size"]
-    if mode not in {"team", "waves"}:
+    if mode not in {"team", "waves", "league"}:
         return jsonify({"error": "Mode de combat invalide."}), 400
     if mode == "team" and enemy_mode != "predefined":
         return jsonify({"error": "Équipe adverse invalide."}), 400
@@ -469,6 +493,10 @@ def create_battle():
     if mode == "waves":
         wave = 1
         enemy_team = BATTLE_ENEMIES.random_wave_team(wave)
+    elif mode == "league":
+        with get_cursor() as cur:
+            enemy_team = league_champion_team(cur)
+        wave = 0
     else:
         team_id = payload.get("team_id", "")
         trainer = next((team for team in region["teams"] if team["id"] == team_id), None)
@@ -707,6 +735,25 @@ def play_battle_turn(battle_id):
                     BATTLE_ENGINE.advance_wave(state, enemy_team)
             if state.get("mode") == "waves":
                 state["wave_tier"] = BATTLE_ENEMIES.wave_info(state["wave"])
+            if state.get("mode") == "league" and state.get("status") == "won" and not state.get("league_awarded"):
+                # Le vainqueur remplace le champion : on fige son équipe telle qu'elle est en collection
+                state["league_awarded"] = True
+                cur.execute("""
+                    SELECT name, ivs, stats, image, type, attacks
+                    FROM new_captures
+                    WHERE user_id = %s AND name = ANY(%s)
+                """, (discord_user["id"], [pokemon["name"] for pokemon in state["player_team"]]))
+                champion_team = [dict(record) for record in cur.fetchall()]
+                cur.execute("""
+                    INSERT INTO league_champion (id, player_id, team, won_at)
+                    VALUES (1, %s, %s, NOW())
+                    ON CONFLICT (id) DO UPDATE
+                    SET player_id = EXCLUDED.player_id, team = EXCLUDED.team, won_at = EXCLUDED.won_at
+                """, (discord_user["id"], psycopg2.extras.Json(champion_team)))
+                state.setdefault("log", []).append({
+                    "text": "Tu deviens le nouveau Champion de la Ligue !",
+                    "kind": "result",
+                })
             if state.get("status") == "won" and state.get("badge_id") and not state.get("badge_awarded"):
                 cur.execute("""
                     INSERT INTO badges (user_id, badge_id)

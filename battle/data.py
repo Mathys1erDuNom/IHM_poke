@@ -45,6 +45,12 @@ class BattleData:
         self.pokemon_by_id = {normalize_name(pokemon["name"]): pokemon for pokemon in self.pokemon}
         self.regions = self._load_regions()
         self.teams = self.regions[0]["teams"] if self.regions else []
+        self.league_team = self._load_league_team()
+
+    def _load_league_team(self):
+        definitions = json.loads((Path(__file__).parent / "champion.json").read_text(encoding="utf-8"))
+        teams = self._load_teams(definitions)
+        return teams[0] if teams else None
 
     def _resolve_attack_id(self, name):
         attack_id = normalize_name(name)

@@ -176,11 +176,14 @@ if (setup && form) {
   enemyRegion.addEventListener("change", renderEnemyOptions);
   renderEnemyOptions();
 
+  // Seul le mode "équipe" choisit un adversaire : waves et ligue ont leur propre adversaire
+  const syncEnemyOptions = () => {
+    enemyOptions.hidden = form.querySelector('input[name="mode"]:checked').value !== "team";
+  };
   form.querySelectorAll('input[name="mode"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      enemyOptions.hidden = input.value === "waves";
-    });
+    input.addEventListener("change", syncEnemyOptions);
   });
+  syncEnemyOptions();
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
